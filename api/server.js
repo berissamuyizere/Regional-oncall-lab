@@ -100,7 +100,10 @@ app.get('/api/patients/search', async (req, res) => {
   try {
     const pool = getPool();
     const [rows] = await pool.query(
-      'SELECT * FROM patients WHERE last_name = ?',
+      `SELECT id, first_name, last_name, email, diagnosis, created_at
+       FROM patients
+       WHERE last_name = ?
+       LIMIT 100`,
       [lastName]
     );
     res.json({ count: rows.length, lastName, data: rows });
@@ -112,8 +115,6 @@ app.get('/api/patients/search', async (req, res) => {
 
 // ---------------------------------------------------------------------------
 // Admit a patient to a hospital (decrement available beds).
-// We update the bed count, then notify the regional bed registry that the
-// count changed before finalizing, so the two systems stay consistent.
 // ---------------------------------------------------------------------------
 app.post('/api/hospitals/:id/admit', async (req, res) => {
   const hospitalId = Number(req.params.id);
@@ -123,16 +124,24 @@ app.post('/api/hospitals/:id/admit', async (req, res) => {
     conn = await pool.getConnection();
     await conn.beginTransaction();
 
-    await conn.query(
-      'UPDATE hospitals SET available_beds = available_beds - 1 WHERE id = ?',
+    const [result] = await conn.query(
+      `UPDATE hospitals
+       SET available_beds = available_beds - 1
+       WHERE id = ? AND available_beds > 0`,
       [hospitalId]
     );
 
-    // Notify the external regional bed registry of the new count before we
-    // commit (simulated here with a network round-trip latency).
-    await notifyBedRegistry(hospitalId);
+    if (result.affectedRows === 0) {
+      await conn.rollback();
+      return res.status(409).json({ error: 'NO_BEDS', message: 'No beds available' });
+    }
 
     await conn.commit();
+    conn.release();
+    conn = null;
+
+    await notifyBedRegistry(hospitalId);
+
     res.json({ status: 'admitted', hospitalId });
   } catch (err) {
     if (conn) {
@@ -154,13 +163,72 @@ function notifyBedRegistry(_hospitalId) {
 // Full patient export for the analytics/ETL team.
 // ---------------------------------------------------------------------------
 app.get('/api/patients/export', async (_req, res) => {
+  let conn;
   try {
     const pool = getPool();
-    const [rows] = await pool.query('SELECT * FROM patients');
-    res.json({ count: rows.length, data: rows });
+    conn = await pool.getConnection();
+
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.write('{"data":[');
+
+    let first = true;
+    let count = 0;
+    let closed = false;
+
+    const finishErr = (err) => {
+      if (closed) return;
+      closed = true;
+      dbErrorsTotal.inc({ route: '/api/patients/export', code: err.code || 'UNKNOWN' });
+      try { conn.release(); } catch (_) { /* ignore */ }
+      conn = null;
+      if (!res.headersSent) {
+        res.status(500).json({ error: err.code || 'ERROR', message: err.message });
+      } else {
+        res.end();
+      }
+    };
+
+    const queryStream = conn.connection
+      .query(
+        `SELECT id, first_name, last_name, email, diagnosis, created_at
+         FROM patients
+         ORDER BY id`
+      )
+      .stream({ highWaterMark: 100 });
+
+    queryStream.on('data', (row) => {
+      const json = JSON.stringify(row);
+      const chunk = (first ? '' : ',') + json;
+      first = false;
+      count += 1;
+      if (!res.write(chunk)) {
+        queryStream.pause();
+        res.once('drain', () => queryStream.resume());
+      }
+    });
+
+    queryStream.on('error', finishErr);
+
+    queryStream.on('end', () => {
+      if (closed) return;
+      closed = true;
+      res.write(`],"count":${count}}`);
+      res.end();
+      try { conn.release(); } catch (_) { /* ignore */ }
+      conn = null;
+    });
+
+    res.on('close', () => {
+      if (!queryStream.destroyed) queryStream.destroy();
+    });
   } catch (err) {
+    if (conn) {
+      try { conn.release(); } catch (_) { /* ignore */ }
+    }
     dbErrorsTotal.inc({ route: '/api/patients/export', code: err.code || 'UNKNOWN' });
-    res.status(500).json({ error: err.code || 'ERROR', message: err.message });
+    if (!res.headersSent) {
+      res.status(500).json({ error: err.code || 'ERROR', message: err.message });
+    }
   }
 });
 

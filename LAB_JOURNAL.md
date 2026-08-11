@@ -1,245 +1,172 @@
-# 🧾 On-Call Lab Journal — Regional Health
+# Lab Journal — Regional Health
 
-**Engineer:** ______________________  **Date:** ______________________
 
-This is your investigation notebook. You are on call for the Regional Health
-platform and working the [incident queue](./incidents/README.md). For each
-incident you will:
-
-1. **Hypothesis** — from the ticket symptoms alone, predict the cause *before*
-   you run anything.
-2. **Observation** — record real evidence: k6 output, Grafana/Prometheus
-   metrics, `EXPLAIN ANALYZE` plans, lock views, `docker stats`, container logs.
-3. **Root cause & mechanism** — explain *why* it happens. Name the database/OS
-   mechanic yourself and show the capacity math.
-4. **Fix & verify** — make the change, re-run the reproduction, and record the
-   before/after.
-
-> There is no answer key. A claim without evidence isn't a diagnosis. "It felt
-> slow" is not an observation; `p(95)=1840ms, http_req_failed=32%` is.
+Group breakdown: [PHASE1_GROUP_BREAKDOWN.md](./PHASE1_GROUP_BREAKDOWN.md)  
+Evidence: [evidence/](./evidence/) · Scars: [SCARS.md](./SCARS.md)
 
 ---
 
-## How to capture evidence
+## Baseline
 
-- **k6:** copy the summary block (`http_req_duration`, `http_req_failed`,
-  `iterations`, `vus`).
-- **MySQL:** `docker compose exec mysql-db mysql -uroot -plabpassword capacity_lab`
-  then run `EXPLAIN ANALYZE ...`, `SHOW CREATE TABLE ...`,
-  `SHOW ENGINE INNODB STATUS\G`, or query `performance_schema` / `sys`.
-- **Metrics:** Grafana panels or raw Prometheus at http://localhost:9090.
-- **Memory / restarts:** `docker stats`, `docker compose logs -f capacity-api`.
+`k6 run load-tests/00-baseline.js`
 
-Useful Prometheus queries:
-```promql
-# Throughput (req/s) by route
-sum(rate(http_requests_total[1m])) by (route)
+| Metric | Value |
+|--------|-------|
+| RPS | 49.64 |
+| p50 / p95 / p99 | 1.71 ms / 4.46 ms / ~130 ms |
+| Error rate | 0% |
+| Heap used | ~20.4 MB |
 
-# p95 latency by route
-histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[1m])) by (le, route))
-
-# Application heap in use
-nodejs_heap_size_used_bytes
-
-# DB errors by code
-sum(rate(db_errors_total[1m])) by (code)
-```
+100k patients seeded. No index on `last_name` at start.  
+See `evidence/00-baseline-k6.txt`.
 
 ---
 
-## Baseline — steady state (do this first)
-*Run:* `k6 run load-tests/00-baseline.js` (healthy system, no incident)
+## OPS-2201 — Patient search
 
-Capture the control group you'll compare every incident against.
-
-| Metric              | Value |
-|---------------------|-------|
-| Requests/sec (RPS)  |       |
-| p50 latency         |       |
-| p95 latency         |       |
-| p99 latency         |       |
-| Error rate          |       |
-| Peak API heap used  |       |
-
-> SLOs you'll hold the incidents to (target p95, max error rate, RPS floor):
-> ____________________________________________________________________________
-
----
-
-## Investigation — OPS-2201
-*Ticket:* [Patient name search unusably slow at shift change](./incidents/OPS-2201.md)
-*Reproduce:* `k6 run load-tests/reproduce-OPS-2201.js`
+`k6 run load-tests/reproduce-OPS-2201.js`
 
 ### Hypothesis
-> From the symptoms alone (fast when isolated, collapses under concurrent
-> searches, other endpoints unaffected), I think the cause is
-> ____________________________________________________________________________
-> because __________________________________________________________________.
+I thought search was doing a full table scan on `last_name` (no index). Planned to check with `EXPLAIN ANALYZE`.
 
-### Observation (evidence)
-> Investigate how the database executes the search. Paste what you find:
-> ```
->
-> ```
-| Metric (under load) | Value | vs. baseline |
-|---------------------|-------|--------------|
-| p95 latency         |       |              |
-| RPS                 |       |              |
-| Error rate          |       |              |
-| Rows examined / req |       |              |
+### Observation
+EXPLAIN showed `access_type=ALL`, ~98k rows examined, 10k Smith matches. One request alone was fine (~69 ms) but returned ~3.5 MB because of `SELECT *` + notes.
 
-### Root cause & mechanism
-> What is the database doing per request, and why does cost blow up with data
-> size and concurrency? Name the mechanism and the data structure involved.
-> Estimate the cost difference between the current behaviour and the ideal one
-> for ~100,000 rows. _________________________________________________________
+Under 200 VUs: p95 = 17.83 s, RPS = 17.3, 0% errors.
+
+I added the index first. EXPLAIN switched to an index lookup, but under load p95 was still ~16.7 s. So the missing index was real, but not the whole story — each response was huge and the pool only had 2 connections.
+
+| Metric | Under load |
+|--------|------------|
+| p95 | 17.83 s (baseline recent was 4.46 ms) |
+| RPS | 17.3 |
+| Rows examined | ~98k |
+
+`evidence/OPS-2201-explain-before.txt`, `evidence/OPS-2201-k6-before.txt`
+
+### Root cause
+No index on `last_name` → full scan. Also returning all matching rows with notes (~3.5 MB). With pool size 2 and 200 VUs: roughly L=200, λ≈17 → wait ~12 s.
 
 ### Fix & verify
-> The change you made (be specific): ________________________________________
-> Re-run evidence — new query behaviour: ____________________________________
-> New p95: ______  New RPS: ______  Improvement factor: ______×
-> Any trade-off introduced by your fix? ______________________________________
+Added `idx_patients_last_name`, stopped selecting notes, `LIMIT 100`.
+
+After: p95 = 211 ms, RPS = 1069, response ~15 KB.
+
+`evidence/OPS-2201-explain-after.txt`, `evidence/OPS-2201-k6-after.txt`
 
 ---
 
-## Investigation — OPS-2202
-*Ticket:* [Whole app freezes during surges, DB looks idle](./incidents/OPS-2202.md)
-*Reproduce:* `k6 run load-tests/reproduce-OPS-2202.js`
+## OPS-2202 — App freezes, DB idle
+
+`k6 run load-tests/reproduce-OPS-2202.js`
 
 ### Hypothesis
-> Given the query is trivial and the DB is idle yet requests pile up, I think
-> the bottleneck is ________________________________________________________
-> because __________________________________________________________________.
+Connection pool too small — requests wait in the app while MySQL looks idle. Check pool config vs `Threads_running`.
 
-### Observation (evidence)
-> Where is time spent between request arrival and query execution? Capture the
-> error codes and any queue/timeout evidence from logs and metrics:
-> ```
->
-> ```
-| Metric                    | Value | vs. baseline |
-|---------------------------|-------|--------------|
-| Successful RPS (plateau)  |       |              |
-| p95 / p99 latency         |       |              |
-| Error / timeout rate      |       |              |
-| Avg service time per query (s) |  |              |
+### Observation
+`connectionLimit` was 2. Recent alone ~4 ms. At 2000 VUs: p95 = 1.74 s, RPS = 1141, 0% errors.
 
-### Root cause & mechanism
-> Explain the paradox: idle database, trivial query, stalled app. What finite
-> resource is being contended, and where does it live? Derive the *right* size
-> for that resource from your measured throughput and service time (state the
-> relationship you used):
-> - Measured avg service time W = ______ s
-> - Target throughput λ = ______ req/s
-> - Required capacity = ______  (show your working)
-> Why does making it arbitrarily large eventually stop helping? ______________
+During load: `Threads_connected` high, `Threads_running` ≈ 2. `max_connections` = 151 so MySQL wasn’t refusing connections.
+
+| Metric | Value |
+|--------|-------|
+| p95 | 1.74 s |
+| RPS | 1141 |
+| Errors | 0% |
+
+`evidence/OPS-2202-k6-before.txt`, `evidence/OPS-2202-mysql-threads.txt`
+
+### Root cause
+App pool of 2. Time is spent waiting for a free connection, not in MySQL.
+
+Needed size ≈ λ × W = 2000 × 0.004 ≈ 8. I set 50. Past that, RPS stuck around ~1.2k — probably Node/JSON next.
 
 ### Fix & verify
-> The change you made: ______________________________________________________
-> New RPS: ______  New error rate: ______  New p95: ______
-> What upstream protection would make a burst degrade gracefully instead of
-> collapsing? _______________________________________________________________
+`connectionLimit` / `maxIdle`: 2 → 50.
+
+After: p95 = 624 ms, median = 348 ms, RPS = 1199, errors = 0.61%.
+
+Would also want load shedding at the edge so a burst returns 503 instead of hanging everyone.
+
+`evidence/OPS-2202-k6-after.txt`
 
 ---
 
-## Investigation — OPS-2203
-*Ticket:* [Bed admissions fail with DB errors under load](./incidents/OPS-2203.md)
-*Reproduce:* `k6 run load-tests/reproduce-OPS-2203.js`
+## OPS-2203 — Admissions fail under load
+
+`k6 run load-tests/reproduce-OPS-2203.js`
 
 ### Hypothesis
-> Given one-at-a-time works but concurrent admits to the *same* hospital fail,
-> I think the cause is _____________________________________________________
-> and the failure will show up as ______ (a DB error? a timeout? a stall?) ___.
+Everyone hitting the same hospital row — lock waits. Check `data_locks` / `innodb_lock_waits`. Throughput should sit near 1/W if the lock is held for W seconds.
 
-### Observation (evidence)
-> While the reproduction runs, inspect concurrent writers to one row:
-> ```sql
-> SELECT * FROM performance_schema.data_locks\G
-> SELECT * FROM sys.innodb_lock_waits\G
-> SHOW ENGINE INNODB STATUS\G   -- TRANSACTIONS section
-> ```
-> Paste the most telling waiter/blocker rows and the failure signature you saw
-> (a DB error + code, a timeout, or stalled/near-zero throughput):
-> ```
->
-> ```
-| Metric                     | Value | vs. baseline |
-|----------------------------|-------|--------------|
-| p95 / p99 latency          |       |              |
-| Max successful admits/sec  |       |              |
-| DB error(s) + code         |       |              |
-| Error rate                 |       |              |
+### Observation
+429 × `ER_LOCK_WAIT_TIMEOUT`. Code did UPDATE, then slept 500 ms inside the transaction for `notifyBedRegistry`, then COMMIT.
 
-### Root cause & mechanism
-> Explain why concurrency cannot beat serialization on a single hot row. If the
-> critical section is held for W seconds per admit, what is the theoretical max
-> throughput for that one row, regardless of how many callers pile on?
-> 1 / W = ______ admits/sec. Where does the time in the critical section go, and
-> which of the transactional guarantees is enforcing the wait? ________________
+Successful admits ≈ 2/s with 500 VUs → matches 1/0.5.
+
+| Metric | Value |
+|--------|-------|
+| p95 | 51.3 s |
+| Successful admits/s | ~2 |
+| Error rate | 78.4% |
+
+`evidence/OPS-2203-k6-before.txt`, `evidence/OPS-2203-db-errors.txt`, `evidence/OPS-2203-locks-during.txt`
+
+### Root cause
+Row lock held for the whole 500 ms notify. Extra concurrency just fills the wait queue until timeout (5 s).
 
 ### Fix & verify
-> The change you made (consider: shrinking the critical section, moving slow
-> work out of the transaction, atomic guarded updates, reducing contention on
-> the hot row): _____________________________________________________________
-> Re-measured throughput / error rate: ______________________________________
+`UPDATE ... WHERE available_beds > 0`, commit and release, then notify after.
+
+After: 0% errors, RPS = 218, p95 = 2.37 s, successes 118 → 7030.
+
+`evidence/OPS-2203-k6-after.txt`
 
 ---
 
-## Investigation — OPS-2204
-*Ticket:* [Nightly export crashes the service repeatedly](./incidents/OPS-2204.md)
-*Reproduce:* `k6 run load-tests/reproduce-OPS-2204.js`
+## OPS-2204 — Export crashes the service
+
+`k6 run load-tests/reproduce-OPS-2204.js`
 
 ### Hypothesis
-> Given memory spikes right before each restart and only the big export is
-> affected, I think the cause is ___________________________________________
-> because __________________________________________________________________.
+Export loads all patients into memory at once and blows the 160 MB limit. Watch heap, `docker stats`, restarts.
 
-### Observation (evidence)
-> Watch `nodejs_heap_size_used_bytes`, GC pauses, and restarts:
-> ```bash
-> docker stats
-> docker compose logs -f capacity-api
-> ```
-| Metric                          | Value |
-|---------------------------------|-------|
-| Approx. payload size per request|       |
-| Peak heap before crash          |       |
-| Time-to-first-crash             |       |
-| Container restart count         |       |
-| GC pause trend                  |       |
+### Observation
 
-> Paste the crash / exit log lines:
-> ```
->
-> ```
+| Metric | Value |
+|--------|-------|
+| Payload | ~15 MB JSON for 100k rows |
+| RestartCount | 10, OOM=true |
+| k6 errors | 100% |
 
-### Root cause & mechanism
-> Estimate per-row size, then the full payload: rows × bytes/row = ______ MB.
-> With C concurrent callers, peak resident memory ≈ ______ MB — compare to the
-> container's memory budget (160MB locally / 256MB in prod). Explain what happens
-> to GC frequency, CPU, and
-> throughput as live heap approaches the limit, and why the current approach
-> uses O(N) memory while a better one could use far less. ____________________
+50 concurrent exports × that payload ≫ 160 MB.
+
+`evidence/OPS-2204-docker-stats-during.txt`, `evidence/OPS-2204-k6-before.txt`
+
+### Root cause
+`SELECT *` buffered in the app — memory grows with table size. Hits cgroup limit → OOM → restart loop, everyone on that instance fails.
 
 ### Fix & verify
-> The change you made (consider: bounding how much of the result set is in
-> memory at once, streaming to the response, sensible page sizes, compression):
-> ____________________________________________________________________________
-> Re-run evidence — new peak heap: ______  restarts: ______  error rate: ______
+Stream the query (`highWaterMark: 100`), skip notes, write the response as rows arrive.
+
+After: 0 restarts, peak mem ~121/160 MB, heap ~33 MB, errors 10.5% (timeouts under heavy concurrent export, not crashes).
+
+`evidence/OPS-2204-docker-stats-after-during.txt`, `evidence/OPS-2204-k6-after.txt`
 
 ---
 
-## Post-incident review (synthesis)
+## Synthesis
 
-> Rank the four incidents by **blast radius** (threat to overall availability at
-> scale), justified with your measured numbers:
-> 1. ____________________________________________________________________
-> 2. ____________________________________________________________________
-> 3. ____________________________________________________________________
-> 4. ____________________________________________________________________
->
-> If you could ship only **one** fix before a launch, which and why?
-> ____________________________________________________________________________
->
-> For each incident, what alert or dashboard would have caught it in production
-> *before* a user filed a ticket? ____________________________________________
+Worst blast radius first:
+1. OPS-2204 — whole process dies (100% fail, 10 restarts)
+2. OPS-2202 — every DB call stalls in a surge
+3. OPS-2203 — most admits to one hospital fail
+4. OPS-2201 — only search is bad
+
+If I could ship one fix before launch: the export streaming fix. That one took down the whole service.
+
+Alerts I’d want:
+- 2201: search p95 high + rows examined high
+- 2202: cheap endpoints slow while `Threads_running` stays low
+- 2203: `ER_LOCK_WAIT_TIMEOUT` rate
+- 2204: memory near limit / container restarts during export

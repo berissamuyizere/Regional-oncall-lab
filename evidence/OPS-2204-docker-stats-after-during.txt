@@ -1,0 +1,72 @@
+=== t=1 2026-08-11T19:09:24+03:00 ===
+capacity-api mem=58.68MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=2 2026-08-11T19:09:31+03:00 ===
+capacity-api mem=70.96MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=3 2026-08-11T19:09:38+03:00 ===
+capacity-api mem=74.54MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=4 2026-08-11T19:09:45+03:00 ===
+capacity-api mem=96.12MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=5 2026-08-11T19:09:52+03:00 ===
+capacity-api mem=84.11MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=6 2026-08-11T19:10:00+03:00 ===
+capacity-api mem=108.7MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=7 2026-08-11T19:10:07+03:00 ===
+capacity-api mem=98.74MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=8 2026-08-11T19:10:14+03:00 ===
+capacity-api mem=104.8MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=9 2026-08-11T19:10:21+03:00 ===
+capacity-api mem=114.9MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=10 2026-08-11T19:10:28+03:00 ===
+capacity-api mem=94.53MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=11 2026-08-11T19:10:36+03:00 ===
+capacity-api mem=110.2MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=12 2026-08-11T19:10:45+03:00 ===
+capacity-api mem=112.3MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=13 2026-08-11T19:10:55+03:00 ===
+capacity-api mem=118.7MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=14 2026-08-11T19:11:17+03:00 ===
+capacity-api mem=121.2MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=15 2026-08-11T19:11:24+03:00 ===
+capacity-api mem=114.3MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=16 2026-08-11T19:11:31+03:00 ===
+capacity-api mem=104.9MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=17 2026-08-11T19:11:38+03:00 ===
+capacity-api mem=70.91MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=18 2026-08-11T19:11:45+03:00 ===
+capacity-api mem=71.78MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=19 2026-08-11T19:11:52+03:00 ===
+capacity-api mem=72.13MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=20 2026-08-11T19:11:59+03:00 ===
+capacity-api mem=72.43MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=21 2026-08-11T19:12:06+03:00 ===
+capacity-api mem=72.58MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=22 2026-08-11T19:12:13+03:00 ===
+capacity-api mem=72.14MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=23 2026-08-11T19:12:21+03:00 ===
+capacity-api mem=72.6MiB / 160MiB
+RestartCount=0 Status=running OOM=false
+=== t=24 2026-08-11T19:12:28+03:00 ===
+capacity-api mem=72.6MiB / 160MiB
+RestartCount=0 Status=running OOM=false

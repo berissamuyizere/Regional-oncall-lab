@@ -1,0 +1,9 @@
+23:  waitForConnections: true,
+24:  connectionLimit: 2,
+25:  queueLimit: 0,
+26-  connectTimeout: 10_000,
+27-  maxIdle: 2,
+28-  idleTimeout: 60_000,
+29-  enableKeepAlive: true,
+30-};
+31-

@@ -1,0 +1,37 @@
+OPS-2204 BEFORE (connection refused / crash storm — truncated)
+█ THRESHOLDS 
+
+    http_req_failed
+    ✗ 'rate<0.05' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 3167682 26396.848703/s
+    checks_succeeded...: 0.00%   0 out of 3167682
+    checks_failed......: 100.00% 3167682 out of 3167682
+
+    ✗ status is 200
+      ↳  0% — ✓ 0 / ✗ 3167682
+
+    HTTP
+    http_req_duration....: avg=104.75µs min=0s      med=0s       max=738.36ms p(90)=0s     p(95)=0s    
+    http_req_failed......: 100.00% 3167682 out of 3167682
+    http_reqs............: 3167682 26396.848703/s
+
+    EXECUTION
+    iteration_duration...: avg=1.88ms   min=87.96µs med=206.28µs max=1.77s    p(90)=6.56ms p(95)=9.79ms
+    iterations...........: 3167682 26396.848703/s
+    vus..................: 50      min=50                 max=50
+    vus_max..............: 50      min=50                 max=50
+
+    NETWORK
+    data_received........: 0 B     0 B/s
+    data_sent............: 584 kB  4.9 kB/s
+
+
+
+
+running (2m00.0s), 00/50 VUs, 3167682 complete and 0 interrupted iterations
+nightly_export ✓ [ 100% ] 50 VUs  2m0s
+time="2026-08-11T19:07:44+03:00" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"

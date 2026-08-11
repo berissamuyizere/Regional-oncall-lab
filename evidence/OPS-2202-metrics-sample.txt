@@ -1,0 +1,7 @@
+# HELP http_requests_total Total number of HTTP requests
+# TYPE http_requests_total counter
+http_requests_total{method="GET",route="/health",status_code="200",app="capacity-api"} 1
+http_requests_total{method="GET",route="/api/patients/recent",status_code="200",app="capacity-api"} 41784
+http_requests_total{method="GET",route="/metrics",status_code="200",app="capacity-api"} 10
+# HELP db_errors_total Total number of database errors by type
+# TYPE db_errors_total counter

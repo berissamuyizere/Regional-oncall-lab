@@ -1,0 +1,8 @@
+Variable_name	Value
+max_connections	151
+Variable_name	Value
+Threads_connected	51
+Variable_name	Value
+Max_used_connections	51
+Variable_name	Value
+Threads_running	2

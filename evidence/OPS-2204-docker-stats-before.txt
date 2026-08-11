@@ -1,0 +1,7 @@
+NAME                                 MEM USAGE / LIMIT     MEM %
+capacity-api                         79.36MiB / 160MiB     49.60%
+grafana                              177.8MiB / 14.46GiB   1.20%
+prometheus                           55.54MiB / 14.46GiB   0.38%
+68f40813edd4_mysql-db                454.7MiB / 14.46GiB   3.07%
+4dd8ddc9ab5e_mongo-db                66.51MiB / 14.46GiB   0.45%
+production-service-env_service-a_1   30.87MiB / 14.46GiB   0.21%

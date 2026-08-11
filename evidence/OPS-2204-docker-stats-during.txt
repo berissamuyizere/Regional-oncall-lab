@@ -1,0 +1,192 @@
+=== t=10s 2026-08-11T19:05:43+03:00 ===
+grafana mem=181.7MiB / 14.46GiB perc=1.23%
+prometheus mem=46.54MiB / 14.46GiB perc=0.31%
+68f40813edd4_mysql-db mem=470MiB / 14.46GiB perc=3.17%
+4dd8ddc9ab5e_mongo-db mem=66.79MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=27.7MiB / 14.46GiB perc=0.19%
+capacity-api mem=61.79MiB / 160MiB perc=38.62%
+RestartCount=1 Status=running OOM=false
+=== t=20s 2026-08-11T19:05:50+03:00 ===
+grafana mem=157.9MiB / 14.46GiB perc=1.07%
+prometheus mem=46.84MiB / 14.46GiB perc=0.32%
+68f40813edd4_mysql-db mem=481.9MiB / 14.46GiB perc=3.25%
+4dd8ddc9ab5e_mongo-db mem=66.95MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=28.04MiB / 14.46GiB perc=0.19%
+capacity-api mem=55.3MiB / 160MiB perc=34.56%
+RestartCount=4 Status=running OOM=false
+=== t=30s 2026-08-11T19:05:57+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=157.9MiB / 14.46GiB perc=1.07%
+prometheus mem=46.84MiB / 14.46GiB perc=0.32%
+68f40813edd4_mysql-db mem=483.1MiB / 14.46GiB perc=3.26%
+4dd8ddc9ab5e_mongo-db mem=67.79MiB / 14.46GiB perc=0.46%
+production-service-env_service-a_1 mem=28.04MiB / 14.46GiB perc=0.19%
+RestartCount=6 Status=restarting OOM=true
+=== t=40s 2026-08-11T19:06:05+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=157.9MiB / 14.46GiB perc=1.07%
+prometheus mem=46.85MiB / 14.46GiB perc=0.32%
+68f40813edd4_mysql-db mem=461.2MiB / 14.46GiB perc=3.11%
+4dd8ddc9ab5e_mongo-db mem=67.46MiB / 14.46GiB perc=0.46%
+production-service-env_service-a_1 mem=28.04MiB / 14.46GiB perc=0.19%
+RestartCount=7 Status=restarting OOM=true
+=== t=50s 2026-08-11T19:06:12+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=163.1MiB / 14.46GiB perc=1.10%
+prometheus mem=47.82MiB / 14.46GiB perc=0.32%
+68f40813edd4_mysql-db mem=461.2MiB / 14.46GiB perc=3.11%
+4dd8ddc9ab5e_mongo-db mem=67.59MiB / 14.46GiB perc=0.46%
+production-service-env_service-a_1 mem=26.63MiB / 14.46GiB perc=0.18%
+RestartCount=8 Status=restarting OOM=true
+=== t=60s 2026-08-11T19:06:19+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=163.1MiB / 14.46GiB perc=1.10%
+prometheus mem=47.82MiB / 14.46GiB perc=0.32%
+68f40813edd4_mysql-db mem=461.2MiB / 14.46GiB perc=3.11%
+4dd8ddc9ab5e_mongo-db mem=67.6MiB / 14.46GiB perc=0.46%
+production-service-env_service-a_1 mem=26.79MiB / 14.46GiB perc=0.18%
+RestartCount=8 Status=restarting OOM=true
+=== t=70s 2026-08-11T19:06:26+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=165.2MiB / 14.46GiB perc=1.12%
+prometheus mem=48.93MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=466.1MiB / 14.46GiB perc=3.15%
+4dd8ddc9ab5e_mongo-db mem=65.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=26.79MiB / 14.46GiB perc=0.18%
+RestartCount=9 Status=restarting OOM=true
+=== t=80s 2026-08-11T19:06:33+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=165.8MiB / 14.46GiB perc=1.12%
+prometheus mem=48.93MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=466.1MiB / 14.46GiB perc=3.15%
+4dd8ddc9ab5e_mongo-db mem=65.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=26.79MiB / 14.46GiB perc=0.18%
+RestartCount=9 Status=restarting OOM=true
+=== t=90s 2026-08-11T19:06:40+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=165.8MiB / 14.46GiB perc=1.12%
+prometheus mem=48.93MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=466.1MiB / 14.46GiB perc=3.15%
+4dd8ddc9ab5e_mongo-db mem=65.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=26.79MiB / 14.46GiB perc=0.18%
+RestartCount=9 Status=restarting OOM=true
+=== t=100s 2026-08-11T19:06:47+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=166.5MiB / 14.46GiB perc=1.12%
+prometheus mem=49.38MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=466.8MiB / 14.46GiB perc=3.15%
+4dd8ddc9ab5e_mongo-db mem=65.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=26.79MiB / 14.46GiB perc=0.18%
+RestartCount=9 Status=restarting OOM=true
+=== t=110s 2026-08-11T19:06:54+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=156MiB / 14.46GiB perc=1.05%
+prometheus mem=49.72MiB / 14.46GiB perc=0.34%
+68f40813edd4_mysql-db mem=455.9MiB / 14.46GiB perc=3.08%
+4dd8ddc9ab5e_mongo-db mem=65.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=26.79MiB / 14.46GiB perc=0.18%
+RestartCount=10 Status=restarting OOM=true
+=== t=120s 2026-08-11T19:07:02+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=156MiB / 14.46GiB perc=1.05%
+prometheus mem=49.73MiB / 14.46GiB perc=0.34%
+68f40813edd4_mysql-db mem=455.9MiB / 14.46GiB perc=3.08%
+4dd8ddc9ab5e_mongo-db mem=65.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=26.79MiB / 14.46GiB perc=0.18%
+RestartCount=10 Status=restarting OOM=true
+=== t=130s 2026-08-11T19:07:09+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=156MiB / 14.46GiB perc=1.05%
+prometheus mem=50.75MiB / 14.46GiB perc=0.34%
+68f40813edd4_mysql-db mem=456MiB / 14.46GiB perc=3.08%
+4dd8ddc9ab5e_mongo-db mem=65.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=26.79MiB / 14.46GiB perc=0.18%
+RestartCount=10 Status=restarting OOM=true
+=== t=140s 2026-08-11T19:07:16+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=156MiB / 14.46GiB perc=1.05%
+prometheus mem=50.86MiB / 14.46GiB perc=0.34%
+68f40813edd4_mysql-db mem=456MiB / 14.46GiB perc=3.08%
+4dd8ddc9ab5e_mongo-db mem=65.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=26.79MiB / 14.46GiB perc=0.18%
+RestartCount=10 Status=restarting OOM=true
+=== t=150s 2026-08-11T19:07:23+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=148.5MiB / 14.46GiB perc=1.00%
+prometheus mem=51.17MiB / 14.46GiB perc=0.35%
+68f40813edd4_mysql-db mem=455.1MiB / 14.46GiB perc=3.07%
+4dd8ddc9ab5e_mongo-db mem=66.77MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=34.19MiB / 14.46GiB perc=0.23%
+RestartCount=10 Status=restarting OOM=true
+=== t=160s 2026-08-11T19:07:30+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=149MiB / 14.46GiB perc=1.01%
+prometheus mem=47.7MiB / 14.46GiB perc=0.32%
+68f40813edd4_mysql-db mem=456.8MiB / 14.46GiB perc=3.09%
+4dd8ddc9ab5e_mongo-db mem=66.77MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=36.62MiB / 14.46GiB perc=0.25%
+RestartCount=10 Status=restarting OOM=true
+=== t=170s 2026-08-11T19:07:37+03:00 ===
+capacity-api mem=0B / 0B perc=0.00%
+grafana mem=158.2MiB / 14.46GiB perc=1.07%
+prometheus mem=47.71MiB / 14.46GiB perc=0.32%
+68f40813edd4_mysql-db mem=456.8MiB / 14.46GiB perc=3.09%
+4dd8ddc9ab5e_mongo-db mem=66.77MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=36.62MiB / 14.46GiB perc=0.25%
+RestartCount=10 Status=restarting OOM=true
+=== t=180s 2026-08-11T19:07:44+03:00 ===
+capacity-api mem=65.88MiB / 160MiB perc=41.17%
+grafana mem=164.3MiB / 14.46GiB perc=1.11%
+prometheus mem=47.97MiB / 14.46GiB perc=0.32%
+68f40813edd4_mysql-db mem=456.8MiB / 14.46GiB perc=3.09%
+4dd8ddc9ab5e_mongo-db mem=66.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=28.97MiB / 14.46GiB perc=0.20%
+RestartCount=10 Status=running OOM=false
+=== t=190s 2026-08-11T19:07:51+03:00 ===
+capacity-api mem=64.63MiB / 160MiB perc=40.40%
+grafana mem=164.3MiB / 14.46GiB perc=1.11%
+prometheus mem=48.34MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=456.8MiB / 14.46GiB perc=3.09%
+4dd8ddc9ab5e_mongo-db mem=66.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=28.97MiB / 14.46GiB perc=0.20%
+RestartCount=10 Status=running OOM=false
+=== t=200s 2026-08-11T19:07:59+03:00 ===
+capacity-api mem=64.3MiB / 160MiB perc=40.19%
+grafana mem=164.3MiB / 14.46GiB perc=1.11%
+prometheus mem=48.34MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=456.8MiB / 14.46GiB perc=3.09%
+4dd8ddc9ab5e_mongo-db mem=66.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=28.97MiB / 14.46GiB perc=0.20%
+RestartCount=10 Status=running OOM=false
+=== t=210s 2026-08-11T19:08:06+03:00 ===
+capacity-api mem=64.73MiB / 160MiB perc=40.46%
+grafana mem=164.3MiB / 14.46GiB perc=1.11%
+prometheus mem=48.34MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=456.8MiB / 14.46GiB perc=3.09%
+4dd8ddc9ab5e_mongo-db mem=66.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=28.97MiB / 14.46GiB perc=0.20%
+RestartCount=10 Status=running OOM=false
+=== t=220s 2026-08-11T19:08:13+03:00 ===
+capacity-api mem=64.75MiB / 160MiB perc=40.47%
+grafana mem=164.3MiB / 14.46GiB perc=1.11%
+prometheus mem=48.35MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=456.8MiB / 14.46GiB perc=3.09%
+4dd8ddc9ab5e_mongo-db mem=66.89MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=28.97MiB / 14.46GiB perc=0.20%
+RestartCount=10 Status=running OOM=false
+=== t=230s 2026-08-11T19:08:20+03:00 ===
+capacity-api mem=64.38MiB / 160MiB perc=40.23%
+grafana mem=164.3MiB / 14.46GiB perc=1.11%
+prometheus mem=48.35MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=456.8MiB / 14.46GiB perc=3.09%
+4dd8ddc9ab5e_mongo-db mem=66.91MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=28.97MiB / 14.46GiB perc=0.20%
+RestartCount=10 Status=running OOM=false
+=== t=240s 2026-08-11T19:08:27+03:00 ===
+capacity-api mem=64.7MiB / 160MiB perc=40.43%
+grafana mem=164.3MiB / 14.46GiB perc=1.11%
+prometheus mem=48.35MiB / 14.46GiB perc=0.33%
+68f40813edd4_mysql-db mem=456.8MiB / 14.46GiB perc=3.09%
+4dd8ddc9ab5e_mongo-db mem=66.91MiB / 14.46GiB perc=0.45%
+production-service-env_service-a_1 mem=28.97MiB / 14.46GiB perc=0.20%
+RestartCount=10 Status=running OOM=false

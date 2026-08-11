@@ -1,0 +1,44 @@
+Variable_name	Value
+Threads_connected	51
+Variable_name	Value
+Threads_running	2
+
+running (08.0s), 500/500 VUs, 10107 complete and 0 interrupted iterations
+default   [  99% ] 500 VUs  8.0s/8s
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10669   1277.91678/s
+    checks_succeeded...: 100.00% 10669 out of 10669
+    checks_failed......: 0.00%   0 out of 10669
+
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=380.93ms min=32.62ms med=268.6ms  max=8.29s p(90)=334.55ms p(95)=342.54ms
+      { expected_response:true }...: avg=380.93ms min=32.62ms med=268.6ms  max=8.29s p(90)=334.55ms p(95)=342.54ms
+    http_req_failed................: 0.00%  0 out of 10669
+    http_reqs......................: 10669  1277.91678/s
+
+    EXECUTION
+    iteration_duration.............: avg=381.85ms min=44.31ms med=268.92ms max=8.32s p(90)=334.64ms p(95)=342.65ms
+    iterations.....................: 10669  1277.91678/s
+    vus............................: 500    min=500        max=500
+    vus_max........................: 500    min=500        max=500
+
+    NETWORK
+    data_received..................: 196 MB 24 MB/s
+    data_sent......................: 950 kB 114 kB/s
+
+
+
+
+running (08.3s), 000/500 VUs, 10669 complete and 0 interrupted iterations
+default ✓ [ 100% ] 500 VUs  8s

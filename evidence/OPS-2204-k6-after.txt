@@ -1,0 +1,460 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-tests/reproduce-OPS-2204.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 2m30s max duration (incl. graceful stop):
+              * nightly_export: 50 looping VUs for 2m0s (gracefulStop: 30s)
+
+
+running (0m01.0s), 50/50 VUs, 1 complete and 0 interrupted iterations
+nightly_export   [   1% ] 50 VUs  0m01.0s/2m0s
+
+running (0m02.0s), 50/50 VUs, 1 complete and 0 interrupted iterations
+nightly_export   [   2% ] 50 VUs  0m02.0s/2m0s
+
+running (0m03.0s), 50/50 VUs, 1 complete and 0 interrupted iterations
+nightly_export   [   2% ] 50 VUs  0m03.0s/2m0s
+
+running (0m04.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+nightly_export   [   3% ] 50 VUs  0m04.0s/2m0s
+
+running (0m05.0s), 50/50 VUs, 2 complete and 0 interrupted iterations
+nightly_export   [   4% ] 50 VUs  0m05.0s/2m0s
+
+running (0m06.0s), 50/50 VUs, 4 complete and 0 interrupted iterations
+nightly_export   [   5% ] 50 VUs  0m06.0s/2m0s
+
+running (0m07.0s), 50/50 VUs, 7 complete and 0 interrupted iterations
+nightly_export   [   6% ] 50 VUs  0m07.0s/2m0s
+
+running (0m08.0s), 50/50 VUs, 10 complete and 0 interrupted iterations
+nightly_export   [   7% ] 50 VUs  0m08.0s/2m0s
+
+running (0m09.0s), 50/50 VUs, 10 complete and 0 interrupted iterations
+nightly_export   [   7% ] 50 VUs  0m09.0s/2m0s
+
+running (0m10.0s), 50/50 VUs, 13 complete and 0 interrupted iterations
+nightly_export   [   8% ] 50 VUs  0m10.0s/2m0s
+
+running (0m11.0s), 50/50 VUs, 13 complete and 0 interrupted iterations
+nightly_export   [   9% ] 50 VUs  0m11.0s/2m0s
+
+running (0m12.0s), 50/50 VUs, 13 complete and 0 interrupted iterations
+nightly_export   [  10% ] 50 VUs  0m12.0s/2m0s
+
+running (0m13.0s), 50/50 VUs, 15 complete and 0 interrupted iterations
+nightly_export   [  11% ] 50 VUs  0m13.0s/2m0s
+
+running (0m14.0s), 50/50 VUs, 16 complete and 0 interrupted iterations
+nightly_export   [  12% ] 50 VUs  0m14.0s/2m0s
+
+running (0m15.0s), 50/50 VUs, 19 complete and 0 interrupted iterations
+nightly_export   [  12% ] 50 VUs  0m15.0s/2m0s
+
+running (0m16.0s), 50/50 VUs, 20 complete and 0 interrupted iterations
+nightly_export   [  13% ] 50 VUs  0m16.0s/2m0s
+
+running (0m17.0s), 50/50 VUs, 20 complete and 0 interrupted iterations
+nightly_export   [  14% ] 50 VUs  0m17.0s/2m0s
+
+running (0m18.0s), 50/50 VUs, 25 complete and 0 interrupted iterations
+nightly_export   [  15% ] 50 VUs  0m18.0s/2m0s
+
+running (0m19.0s), 50/50 VUs, 27 complete and 0 interrupted iterations
+nightly_export   [  16% ] 50 VUs  0m19.0s/2m0s
+
+running (0m20.0s), 50/50 VUs, 28 complete and 0 interrupted iterations
+nightly_export   [  17% ] 50 VUs  0m20.0s/2m0s
+
+running (0m21.0s), 50/50 VUs, 29 complete and 0 interrupted iterations
+nightly_export   [  17% ] 50 VUs  0m21.0s/2m0s
+
+running (0m22.0s), 50/50 VUs, 30 complete and 0 interrupted iterations
+nightly_export   [  18% ] 50 VUs  0m22.0s/2m0s
+
+running (0m23.0s), 50/50 VUs, 30 complete and 0 interrupted iterations
+nightly_export   [  19% ] 50 VUs  0m23.0s/2m0s
+
+running (0m24.0s), 50/50 VUs, 34 complete and 0 interrupted iterations
+nightly_export   [  20% ] 50 VUs  0m24.0s/2m0s
+
+running (0m25.0s), 50/50 VUs, 34 complete and 0 interrupted iterations
+nightly_export   [  21% ] 50 VUs  0m25.0s/2m0s
+
+running (0m26.0s), 50/50 VUs, 34 complete and 0 interrupted iterations
+nightly_export   [  22% ] 50 VUs  0m26.0s/2m0s
+
+running (0m27.0s), 50/50 VUs, 36 complete and 0 interrupted iterations
+nightly_export   [  22% ] 50 VUs  0m27.0s/2m0s
+
+running (0m28.0s), 50/50 VUs, 39 complete and 0 interrupted iterations
+nightly_export   [  23% ] 50 VUs  0m28.0s/2m0s
+
+running (0m29.0s), 50/50 VUs, 40 complete and 0 interrupted iterations
+nightly_export   [  24% ] 50 VUs  0m29.0s/2m0s
+
+running (0m30.0s), 50/50 VUs, 40 complete and 0 interrupted iterations
+nightly_export   [  25% ] 50 VUs  0m30.0s/2m0s
+
+running (0m31.0s), 50/50 VUs, 45 complete and 0 interrupted iterations
+nightly_export   [  26% ] 50 VUs  0m31.0s/2m0s
+
+running (0m32.0s), 50/50 VUs, 47 complete and 0 interrupted iterations
+nightly_export   [  27% ] 50 VUs  0m32.0s/2m0s
+
+running (0m33.0s), 50/50 VUs, 48 complete and 0 interrupted iterations
+nightly_export   [  27% ] 50 VUs  0m33.0s/2m0s
+
+running (0m34.0s), 50/50 VUs, 51 complete and 0 interrupted iterations
+nightly_export   [  28% ] 50 VUs  0m34.0s/2m0s
+
+running (0m35.0s), 50/50 VUs, 52 complete and 0 interrupted iterations
+nightly_export   [  29% ] 50 VUs  0m35.0s/2m0s
+
+running (0m36.0s), 50/50 VUs, 52 complete and 0 interrupted iterations
+nightly_export   [  30% ] 50 VUs  0m36.0s/2m0s
+
+running (0m37.0s), 50/50 VUs, 52 complete and 0 interrupted iterations
+nightly_export   [  31% ] 50 VUs  0m37.0s/2m0s
+
+running (0m38.0s), 50/50 VUs, 53 complete and 0 interrupted iterations
+nightly_export   [  32% ] 50 VUs  0m38.0s/2m0s
+
+running (0m39.0s), 50/50 VUs, 57 complete and 0 interrupted iterations
+nightly_export   [  32% ] 50 VUs  0m39.0s/2m0s
+
+running (0m40.0s), 50/50 VUs, 57 complete and 0 interrupted iterations
+nightly_export   [  33% ] 50 VUs  0m40.0s/2m0s
+
+running (0m41.0s), 50/50 VUs, 59 complete and 0 interrupted iterations
+nightly_export   [  34% ] 50 VUs  0m41.0s/2m0s
+
+running (0m42.0s), 50/50 VUs, 60 complete and 0 interrupted iterations
+nightly_export   [  35% ] 50 VUs  0m42.0s/2m0s
+
+running (0m43.0s), 50/50 VUs, 64 complete and 0 interrupted iterations
+nightly_export   [  36% ] 50 VUs  0m43.0s/2m0s
+
+running (0m44.0s), 50/50 VUs, 65 complete and 0 interrupted iterations
+nightly_export   [  37% ] 50 VUs  0m44.0s/2m0s
+
+running (0m45.0s), 50/50 VUs, 66 complete and 0 interrupted iterations
+nightly_export   [  37% ] 50 VUs  0m45.0s/2m0s
+
+running (0m46.0s), 50/50 VUs, 69 complete and 0 interrupted iterations
+nightly_export   [  38% ] 50 VUs  0m46.0s/2m0s
+
+running (0m47.0s), 50/50 VUs, 74 complete and 0 interrupted iterations
+nightly_export   [  39% ] 50 VUs  0m47.0s/2m0s
+
+running (0m48.0s), 50/50 VUs, 74 complete and 0 interrupted iterations
+nightly_export   [  40% ] 50 VUs  0m48.0s/2m0s
+
+running (0m49.0s), 50/50 VUs, 74 complete and 0 interrupted iterations
+nightly_export   [  41% ] 50 VUs  0m49.0s/2m0s
+
+running (0m50.0s), 50/50 VUs, 74 complete and 0 interrupted iterations
+nightly_export   [  42% ] 50 VUs  0m50.0s/2m0s
+
+running (0m51.0s), 50/50 VUs, 77 complete and 0 interrupted iterations
+nightly_export   [  42% ] 50 VUs  0m51.0s/2m0s
+
+running (0m52.0s), 50/50 VUs, 78 complete and 0 interrupted iterations
+nightly_export   [  43% ] 50 VUs  0m52.0s/2m0s
+
+running (0m53.0s), 50/50 VUs, 78 complete and 0 interrupted iterations
+nightly_export   [  44% ] 50 VUs  0m53.0s/2m0s
+
+running (0m54.0s), 50/50 VUs, 78 complete and 0 interrupted iterations
+nightly_export   [  45% ] 50 VUs  0m54.0s/2m0s
+
+running (0m55.0s), 50/50 VUs, 78 complete and 0 interrupted iterations
+nightly_export   [  46% ] 50 VUs  0m55.0s/2m0s
+
+running (0m56.0s), 50/50 VUs, 83 complete and 0 interrupted iterations
+nightly_export   [  47% ] 50 VUs  0m56.0s/2m0s
+
+running (0m57.0s), 50/50 VUs, 83 complete and 0 interrupted iterations
+nightly_export   [  47% ] 50 VUs  0m57.0s/2m0s
+
+running (0m58.0s), 50/50 VUs, 83 complete and 0 interrupted iterations
+nightly_export   [  48% ] 50 VUs  0m58.0s/2m0s
+
+running (0m59.0s), 50/50 VUs, 86 complete and 0 interrupted iterations
+nightly_export   [  49% ] 50 VUs  0m59.0s/2m0s
+
+running (1m00.0s), 50/50 VUs, 87 complete and 0 interrupted iterations
+nightly_export   [  50% ] 50 VUs  1m00.0s/2m0s
+
+running (1m01.0s), 50/50 VUs, 92 complete and 0 interrupted iterations
+nightly_export   [  51% ] 50 VUs  1m01.0s/2m0s
+
+running (1m02.0s), 50/50 VUs, 97 complete and 0 interrupted iterations
+nightly_export   [  52% ] 50 VUs  1m02.0s/2m0s
+
+running (1m03.0s), 50/50 VUs, 100 complete and 0 interrupted iterations
+nightly_export   [  52% ] 50 VUs  1m03.0s/2m0s
+
+running (1m04.0s), 50/50 VUs, 100 complete and 0 interrupted iterations
+nightly_export   [  53% ] 50 VUs  1m04.0s/2m0s
+
+running (1m05.0s), 50/50 VUs, 102 complete and 0 interrupted iterations
+nightly_export   [  54% ] 50 VUs  1m05.0s/2m0s
+
+running (1m06.0s), 50/50 VUs, 103 complete and 0 interrupted iterations
+nightly_export   [  55% ] 50 VUs  1m06.0s/2m0s
+
+running (1m07.0s), 50/50 VUs, 105 complete and 0 interrupted iterations
+nightly_export   [  56% ] 50 VUs  1m07.0s/2m0s
+
+running (1m08.0s), 50/50 VUs, 108 complete and 0 interrupted iterations
+nightly_export   [  57% ] 50 VUs  1m08.0s/2m0s
+
+running (1m09.0s), 50/50 VUs, 108 complete and 0 interrupted iterations
+nightly_export   [  58% ] 50 VUs  1m09.0s/2m0s
+
+running (1m10.0s), 50/50 VUs, 110 complete and 0 interrupted iterations
+nightly_export   [  58% ] 50 VUs  1m10.0s/2m0s
+
+running (1m11.0s), 50/50 VUs, 110 complete and 0 interrupted iterations
+nightly_export   [  59% ] 50 VUs  1m11.0s/2m0s
+
+running (1m12.0s), 50/50 VUs, 110 complete and 0 interrupted iterations
+nightly_export   [  60% ] 50 VUs  1m12.0s/2m0s
+
+running (1m13.0s), 50/50 VUs, 114 complete and 0 interrupted iterations
+nightly_export   [  61% ] 50 VUs  1m13.0s/2m0s
+
+running (1m14.0s), 50/50 VUs, 115 complete and 0 interrupted iterations
+nightly_export   [  62% ] 50 VUs  1m14.0s/2m0s
+
+running (1m15.0s), 50/50 VUs, 115 complete and 0 interrupted iterations
+nightly_export   [  63% ] 50 VUs  1m15.0s/2m0s
+
+running (1m16.0s), 50/50 VUs, 115 complete and 0 interrupted iterations
+nightly_export   [  63% ] 50 VUs  1m16.0s/2m0s
+
+running (1m17.0s), 50/50 VUs, 120 complete and 0 interrupted iterations
+nightly_export   [  64% ] 50 VUs  1m17.0s/2m0s
+
+running (1m18.0s), 50/50 VUs, 120 complete and 0 interrupted iterations
+nightly_export   [  65% ] 50 VUs  1m18.0s/2m0s
+
+running (1m19.0s), 50/50 VUs, 120 complete and 0 interrupted iterations
+nightly_export   [  66% ] 50 VUs  1m19.0s/2m0s
+
+running (1m20.0s), 50/50 VUs, 124 complete and 0 interrupted iterations
+nightly_export   [  67% ] 50 VUs  1m20.0s/2m0s
+
+running (1m21.0s), 50/50 VUs, 125 complete and 0 interrupted iterations
+nightly_export   [  67% ] 50 VUs  1m21.0s/2m0s
+
+running (1m22.0s), 50/50 VUs, 128 complete and 0 interrupted iterations
+nightly_export   [  68% ] 50 VUs  1m22.0s/2m0s
+
+running (1m23.0s), 50/50 VUs, 128 complete and 0 interrupted iterations
+nightly_export   [  69% ] 50 VUs  1m23.0s/2m0s
+
+running (1m24.0s), 50/50 VUs, 128 complete and 0 interrupted iterations
+nightly_export   [  70% ] 50 VUs  1m24.0s/2m0s
+
+running (1m25.0s), 50/50 VUs, 129 complete and 0 interrupted iterations
+nightly_export   [  71% ] 50 VUs  1m25.0s/2m0s
+
+running (1m26.2s), 50/50 VUs, 129 complete and 0 interrupted iterations
+nightly_export   [  73% ] 50 VUs  1m27.2s/2m0s
+
+running (1m27.8s), 50/50 VUs, 129 complete and 0 interrupted iterations
+nightly_export   [  73% ] 50 VUs  1m27.9s/2m0s
+
+running (1m28.0s), 50/50 VUs, 129 complete and 0 interrupted iterations
+nightly_export   [  73% ] 50 VUs  1m28.0s/2m0s
+
+running (1m29.0s), 50/50 VUs, 129 complete and 0 interrupted iterations
+nightly_export   [  74% ] 50 VUs  1m29.1s/2m0s
+
+running (1m30.0s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  75% ] 50 VUs  1m30.1s/2m0s
+
+running (1m31.0s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  76% ] 50 VUs  1m31.3s/2m0s
+
+running (1m32.9s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  78% ] 50 VUs  1m33.2s/2m0s
+
+running (1m34.1s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  79% ] 50 VUs  1m34.5s/2m0s
+
+running (1m36.5s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  81% ] 50 VUs  1m37.2s/2m0s
+
+running (1m38.0s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  82% ] 50 VUs  1m38.5s/2m0s
+
+running (1m40.8s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  84% ] 50 VUs  1m41.1s/2m0s
+
+running (1m41.5s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  85% ] 50 VUs  1m41.7s/2m0s
+
+running (1m42.1s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  85% ] 50 VUs  1m42.3s/2m0s
+
+running (1m43.1s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  86% ] 50 VUs  1m43.3s/2m0s
+
+running (1m44.0s), 50/50 VUs, 131 complete and 0 interrupted iterations
+nightly_export   [  87% ] 50 VUs  1m44.1s/2m0s
+
+running (1m45.0s), 50/50 VUs, 134 complete and 0 interrupted iterations
+nightly_export   [  87% ] 50 VUs  1m45.0s/2m0s
+
+running (1m46.0s), 50/50 VUs, 139 complete and 0 interrupted iterations
+nightly_export   [  88% ] 50 VUs  1m46.0s/2m0s
+
+running (1m47.0s), 50/50 VUs, 143 complete and 0 interrupted iterations
+nightly_export   [  89% ] 50 VUs  1m47.0s/2m0s
+
+running (1m48.0s), 50/50 VUs, 143 complete and 0 interrupted iterations
+nightly_export   [  90% ] 50 VUs  1m48.0s/2m0s
+
+running (1m49.0s), 50/50 VUs, 145 complete and 0 interrupted iterations
+nightly_export   [  91% ] 50 VUs  1m49.0s/2m0s
+
+running (1m50.0s), 50/50 VUs, 145 complete and 0 interrupted iterations
+nightly_export   [  92% ] 50 VUs  1m50.0s/2m0s
+
+running (1m51.0s), 50/50 VUs, 146 complete and 0 interrupted iterations
+nightly_export   [  92% ] 50 VUs  1m51.0s/2m0s
+
+running (1m52.0s), 50/50 VUs, 151 complete and 0 interrupted iterations
+nightly_export   [  93% ] 50 VUs  1m52.0s/2m0s
+
+running (1m53.0s), 50/50 VUs, 151 complete and 0 interrupted iterations
+nightly_export   [  94% ] 50 VUs  1m53.0s/2m0s
+
+running (1m54.0s), 50/50 VUs, 152 complete and 0 interrupted iterations
+nightly_export   [  95% ] 50 VUs  1m54.0s/2m0s
+
+running (1m55.0s), 50/50 VUs, 152 complete and 0 interrupted iterations
+nightly_export   [  96% ] 50 VUs  1m55.0s/2m0s
+
+running (1m56.0s), 50/50 VUs, 153 complete and 0 interrupted iterations
+nightly_export   [  97% ] 50 VUs  1m56.0s/2m0s
+
+running (1m57.0s), 50/50 VUs, 156 complete and 0 interrupted iterations
+nightly_export   [  97% ] 50 VUs  1m57.0s/2m0s
+
+running (1m58.0s), 50/50 VUs, 158 complete and 0 interrupted iterations
+nightly_export   [  98% ] 50 VUs  1m58.0s/2m0s
+
+running (1m59.0s), 50/50 VUs, 160 complete and 0 interrupted iterations
+nightly_export   [  99% ] 50 VUs  1m59.0s/2m0s
+
+running (2m00.0s), 50/50 VUs, 160 complete and 0 interrupted iterations
+nightly_export   [ 100% ] 50 VUs  2m00.0s/2m0s
+time="2026-08-11T19:11:24+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/export\": request timeout"
+time="2026-08-11T19:11:24+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/export\": request timeout"
+time="2026-08-11T19:11:24+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/export\": request timeout"
+time="2026-08-11T19:11:24+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/export\": request timeout"
+time="2026-08-11T19:11:24+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/export\": request timeout"
+time="2026-08-11T19:11:24+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/export\": request timeout"
+time="2026-08-11T19:11:24+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/export\": request timeout"
+
+running (2m01.0s), 40/50 VUs, 170 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m02.0s), 35/50 VUs, 175 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m03.0s), 32/50 VUs, 178 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m04.0s), 30/50 VUs, 180 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m05.0s), 29/50 VUs, 181 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m06.0s), 24/50 VUs, 186 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m07.0s), 24/50 VUs, 186 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m08.0s), 24/50 VUs, 186 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m09.0s), 21/50 VUs, 189 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m10.0s), 21/50 VUs, 189 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m11.0s), 17/50 VUs, 193 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m12.0s), 14/50 VUs, 196 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m13.0s), 10/50 VUs, 200 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m14.0s), 07/50 VUs, 203 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m15.0s), 06/50 VUs, 204 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m16.0s), 06/50 VUs, 204 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+running (2m17.0s), 03/50 VUs, 207 complete and 0 interrupted iterations
+nightly_export ↓ [ 100% ] 50 VUs  2m0s
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✗ 'rate<0.05' rate=10.47%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 210    1.523285/s
+    checks_succeeded...: 89.52% 188 out of 210
+    checks_failed......: 10.47% 22 out of 210
+
+    ✗ status is 200
+      ↳  89% — ✓ 188 / ✗ 22
+
+    HTTP
+    http_req_duration..............: avg=30.22s min=728.92ms med=19.65s max=1m59s p(90)=56.25s p(95)=1m33s 
+      { expected_response:true }...: avg=25.78s min=728.92ms med=19.06s max=1m50s p(90)=45.92s p(95)=55.85s
+    http_req_failed................: 10.47% 22 out of 210
+    http_reqs......................: 210    1.523285/s
+
+    EXECUTION
+    iteration_duration.............: avg=30.3s  min=732.14ms med=19.66s max=2m0s  p(90)=56.25s p(95)=1m33s 
+    iterations.....................: 210    1.523285/s
+    vus............................: 3      min=3         max=50
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 3.0 GB 22 MB/s
+    data_sent......................: 19 kB  139 B/s
+
+
+
+
+running (2m17.9s), 00/50 VUs, 210 complete and 0 interrupted iterations
+nightly_export ✓ [ 100% ] 50 VUs  2m0s
+time="2026-08-11T19:11:42+03:00" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"

@@ -1,0 +1,1 @@
+RestartCount at start of verify: 0

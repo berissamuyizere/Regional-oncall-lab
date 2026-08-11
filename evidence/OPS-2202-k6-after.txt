@@ -1,0 +1,418 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-tests/reproduce-OPS-2202.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2000 max VUs, 35s max duration (incl. graceful stop):
+              * registration_surge: Up to 2000 looping VUs for 30s over 2 stages (gracefulRampDown: 30s, gracefulStop: 5s)
+
+
+running (00.8s), 0328/2000 VUs, 631 complete and 0 interrupted iterations
+registration_surge   [   3% ] 0328/2000 VUs  00.8s/30.0s
+
+running (01.8s), 0728/2000 VUs, 1734 complete and 0 interrupted iterations
+registration_surge   [   6% ] 0728/2000 VUs  01.8s/30.0s
+
+running (02.8s), 1128/2000 VUs, 3023 complete and 0 interrupted iterations
+registration_surge   [   9% ] 1128/2000 VUs  02.8s/30.0s
+
+running (03.8s), 1528/2000 VUs, 4353 complete and 0 interrupted iterations
+registration_surge   [  13% ] 1528/2000 VUs  03.8s/30.0s
+
+running (04.8s), 1928/2000 VUs, 5640 complete and 0 interrupted iterations
+registration_surge   [  16% ] 1928/2000 VUs  04.8s/30.0s
+
+running (05.8s), 2000/2000 VUs, 7044 complete and 0 interrupted iterations
+registration_surge   [  19% ] 2000/2000 VUs  05.8s/30.0s
+
+running (06.8s), 2000/2000 VUs, 8465 complete and 0 interrupted iterations
+registration_surge   [  23% ] 2000/2000 VUs  06.8s/30.0s
+
+running (07.8s), 2000/2000 VUs, 9876 complete and 0 interrupted iterations
+registration_surge   [  26% ] 2000/2000 VUs  07.8s/30.0s
+
+running (08.8s), 2000/2000 VUs, 11253 complete and 0 interrupted iterations
+registration_surge   [  29% ] 2000/2000 VUs  08.8s/30.0s
+
+running (09.8s), 2000/2000 VUs, 12675 complete and 0 interrupted iterations
+registration_surge   [  33% ] 2000/2000 VUs  09.8s/30.0s
+
+running (10.8s), 2000/2000 VUs, 14054 complete and 0 interrupted iterations
+registration_surge   [  36% ] 2000/2000 VUs  10.8s/30.0s
+
+running (11.8s), 2000/2000 VUs, 15452 complete and 0 interrupted iterations
+registration_surge   [  39% ] 2000/2000 VUs  11.8s/30.0s
+
+running (12.8s), 2000/2000 VUs, 16867 complete and 0 interrupted iterations
+registration_surge   [  43% ] 2000/2000 VUs  12.8s/30.0s
+
+running (13.8s), 2000/2000 VUs, 18132 complete and 0 interrupted iterations
+registration_surge   [  46% ] 2000/2000 VUs  13.8s/30.0s
+
+running (14.8s), 2000/2000 VUs, 19520 complete and 0 interrupted iterations
+registration_surge   [  49% ] 2000/2000 VUs  14.8s/30.0s
+
+running (15.8s), 2000/2000 VUs, 20855 complete and 0 interrupted iterations
+registration_surge   [  53% ] 2000/2000 VUs  15.8s/30.0s
+
+running (16.8s), 2000/2000 VUs, 22253 complete and 0 interrupted iterations
+registration_surge   [  56% ] 2000/2000 VUs  16.8s/30.0s
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:48+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+
+running (17.8s), 2000/2000 VUs, 23640 complete and 0 interrupted iterations
+registration_surge   [  59% ] 2000/2000 VUs  17.8s/30.0s
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:49+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+
+running (18.8s), 2000/2000 VUs, 25134 complete and 0 interrupted iterations
+registration_surge   [  63% ] 2000/2000 VUs  18.8s/30.0s
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+time="2026-08-11T19:01:50+03:00" level=warning msg="Request Failed" error="Get \"http://localhost:3000/api/patients/recent\": EOF"
+
+running (19.8s), 2000/2000 VUs, 26609 complete and 0 interrupted iterations
+registration_surge   [  66% ] 2000/2000 VUs  19.8s/30.0s
+
+running (20.8s), 2000/2000 VUs, 27968 complete and 0 interrupted iterations
+registration_surge   [  69% ] 2000/2000 VUs  20.8s/30.0s
+
+running (21.8s), 2000/2000 VUs, 29325 complete and 0 interrupted iterations
+registration_surge   [  73% ] 2000/2000 VUs  21.8s/30.0s
+
+running (22.8s), 2000/2000 VUs, 30677 complete and 0 interrupted iterations
+registration_surge   [  76% ] 2000/2000 VUs  22.8s/30.0s
+
+running (23.8s), 2000/2000 VUs, 32051 complete and 0 interrupted iterations
+registration_surge   [  79% ] 2000/2000 VUs  23.8s/30.0s
+
+running (24.8s), 2000/2000 VUs, 33395 complete and 0 interrupted iterations
+registration_surge   [  83% ] 2000/2000 VUs  24.8s/30.0s
+
+running (25.8s), 2000/2000 VUs, 34775 complete and 0 interrupted iterations
+registration_surge   [  86% ] 2000/2000 VUs  25.8s/30.0s
+
+running (26.8s), 2000/2000 VUs, 36109 complete and 0 interrupted iterations
+registration_surge   [  89% ] 2000/2000 VUs  26.8s/30.0s
+
+running (27.8s), 2000/2000 VUs, 37488 complete and 0 interrupted iterations
+registration_surge   [  93% ] 2000/2000 VUs  27.8s/30.0s
+
+running (28.8s), 2000/2000 VUs, 38811 complete and 0 interrupted iterations
+registration_surge   [  96% ] 2000/2000 VUs  28.8s/30.0s
+
+running (29.8s), 2000/2000 VUs, 40188 complete and 0 interrupted iterations
+registration_surge   [  99% ] 2000/2000 VUs  29.8s/30.0s
+
+running (30.8s), 0901/2000 VUs, 41529 complete and 0 interrupted iterations
+registration_surge ↓ [ 100% ] 2000/2000 VUs  30s
+
+running (31.8s), 0605/2000 VUs, 41825 complete and 0 interrupted iterations
+registration_surge ↓ [ 100% ] 2000/2000 VUs  30s
+
+running (32.8s), 0583/2000 VUs, 41847 complete and 0 interrupted iterations
+registration_surge ↓ [ 100% ] 2000/2000 VUs  30s
+
+running (33.8s), 0493/2000 VUs, 41937 complete and 0 interrupted iterations
+registration_surge ↓ [ 100% ] 2000/2000 VUs  30s
+
+running (34.8s), 0435/2000 VUs, 41995 complete and 0 interrupted iterations
+registration_surge ↓ [ 100% ] 2000/2000 VUs  30s
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.61%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 41995  1199.42713/s
+    checks_succeeded...: 99.38% 41735 out of 41995
+    checks_failed......: 0.61%  260 out of 41995
+
+    ✗ status is 200
+      ↳  99% — ✓ 41735 / ✗ 260
+
+    HTTP
+    http_req_duration..............: avg=1.08s    min=11.32ms med=347.86ms max=33.02s p(90)=589.71ms p(95)=623.5ms 
+      { expected_response:true }...: avg=987.94ms min=11.32ms med=346.08ms max=33.02s p(90)=586.4ms  p(95)=614.52ms
+    http_req_failed................: 0.61%  260 out of 41995
+    http_reqs......................: 41995  1199.42713/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.08s    min=11.42ms med=347.92ms max=33.02s p(90)=589.79ms p(95)=623.56ms
+    iterations.....................: 41995  1199.42713/s
+    vus............................: 435    min=328          max=2000
+    vus_max........................: 2000   min=2000         max=2000
+
+    NETWORK
+    data_received..................: 767 MB 22 MB/s
+    data_sent......................: 3.8 MB 108 kB/s
+
+
+
+
+running (35.0s), 0000/2000 VUs, 41995 complete and 435 interrupted iterations
+registration_surge ✓ [ 100% ] 0434/2000 VUs  30s

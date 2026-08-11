@@ -1,0 +1,102 @@
+===== lock sample 1 at 2026-08-11T19:03:03+03:00 =====
+*************************** 1. row ***************************
+ENGINE_TRANSACTION_ID: 2330
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 2. row ***************************
+ENGINE_TRANSACTION_ID: 2331
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 3. row ***************************
+ENGINE_TRANSACTION_ID: 2332
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 4. row ***************************
+ENGINE_TRANSACTION_ID: 2333
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 5. row ***************************
+ENGINE_TRANSACTION_ID: 2334
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 6. row ***************************
+ENGINE_TRANSACTION_ID: 2335
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 7. row ***************************
+ENGINE_TRANSACTION_ID: 2336
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 8. row ***************************
+ENGINE_TRANSACTION_ID: 2337
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 9. row ***************************
+ENGINE_TRANSACTION_ID: 2338
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 10. row ***************************
+ENGINE_TRANSACTION_ID: 2339
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 11. row ***************************
+ENGINE_TRANSACTION_ID: 2340
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 12. row ***************************
+ENGINE_TRANSACTION_ID: 2341
+          OBJECT_NAME: hospitals
+           INDEX_NAME: NULL
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 13. row ***************************
+ENGINE_TRANSACTION_ID: 2342
+          OBJECT_NAME: hospitals
+
+... truncated; full run captured ER_LOCK_WAIT_TIMEOUT via metrics ...

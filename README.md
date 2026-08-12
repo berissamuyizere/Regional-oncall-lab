@@ -57,7 +57,7 @@ chart `http_request_duration_seconds`, `http_requests_total`,
 
 ---
 
-## Your job: work the incident queue
+##  work the incident queue
 
 Open **[`incidents/README.md`](./incidents/README.md)** and pick a ticket.
 

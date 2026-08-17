@@ -48,6 +48,8 @@ services:
     container_name: capacity-api
     environment:
       PORT: 3000
+      MAX_INFLIGHT: "500"
+      MAX_CONCURRENT_EXPORTS: "3"
       # Let V8 believe it may grow its heap larger than the container can back,
       # so an unbounded query (OPS-2204) over-commits and the kernel OOM-kills
       # the process — a real crash + restart, not a graceful teeter at the cap.

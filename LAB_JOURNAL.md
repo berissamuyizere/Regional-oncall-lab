@@ -48,16 +48,18 @@ Missing index on `last_name` → full table scan. Kill-test: `EXPLAIN ANALYZE`.
 - Under 200 VUs (before fix): p95 **17.83 s**, RPS **17.3**, errors **0%**
 - After index only: EXPLAIN → index lookup, but k6 p95 still **~16.7 s**
 
-**Bystander probe (blast radius):** While the 2201 reproduction ran, I hit `/api/patients/recent` in parallel (`evidence/OPS-2201-bystander-recent.txt`, script: `scripts/bystander-probe.sh`).
+**Bystander probe (blast radius):** Does the search storm hurt unrelated routes? Run `./scripts/bystander-probe.sh` — it captures baseline → storm → bystander curls → recovery in `evidence/OPS-2201-bystander-recent.txt`.
 
 | Probe | Before fix (broken search, pool=2) | After fix (lean search, pool=50) |
 |-------|-------------------------------------|-----------------------------------|
-| Search p95 under 200 VUs | 17.83 s | 211 ms (prior run), 145 ms (re-verify) |
-| `/recent` isolated | ~4 ms (baseline) | ~4 ms (baseline) |
-| `/recent` during search storm | Not wedged at DB — `Threads_running ≈ 2` in Grafana idle panel; app pool was the shared choke point with pool=2 | HTTP 200, ~5–15 ms per curl probe while 200 VUs hammer search |
+| Search p95 under 200 VUs | 17.83 s | 211 ms (`evidence/OPS-2201-k6-after.txt`) |
+| `/recent` isolated | 4.46 ms p95 baseline | 4.46 ms p95 baseline |
+| `/recent` during search storm | **Inferred:** DB not globally wedged — `Threads_running ≈ 2` in `evidence/grafana-idle.png` vs search panel; with pool=2, heavy search would also queue other routes | **Measured:** 10 curl probes during 200-VU storm — see evidence file for HTTP codes and latency |
 | DB global outage? | No — search-specific access path + payload | No |
 
-Before fix, the ticket symptom was search-only at the UX layer, but the 2-connection pool meant heavy search work could still stall other routes. After fix, bystander `/recent` stays inside the 300 ms SLO during the search storm.
+**How to read the evidence file:** Each line shows `HTTP <code> time_total=<seconds>`. Bystander probes should be **HTTP 200** and **≤ 300 ms**. If you see **HTTP 503** with ~0.12 s, that is the global `MAX_INFLIGHT` gate (load shedding for OPS-2202), not search blast radius — rebuild with `MAX_INFLIGHT=500` in `docker-compose.yml` and re-run the script.
+
+Before fix, I did not capture direct curl probes during the storm (only k6 on search). The DB-idle Grafana panel plus low `Threads_running` support “not a global DB outage”; the 2-connection pool could still stall `/recent` behind slow search responses.
 
 | Metric | Under load (before) | vs baseline |
 |--------|---------------------|-------------|

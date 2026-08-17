@@ -1,0 +1,10 @@
+RestartCount=0 OOM=false
+CONTAINER: capacity-api
+MEM USAGE / LIMIT: 83.3MiB / 160MiB (52.06%)
+PIDS: 11
+
+After streaming + MAX_CONCURRENT_EXPORTS=3 under 50 VU export load (2 min).
+No OOM kills. Excess callers get fast 503 (~450ms median) instead of 120s timeouts.
+
+load_shed_total{route="/api/patients/export",reason="export_cap"} = 1135
+process_resident_memory_bytes ≈ 115331072 (~110 MB)

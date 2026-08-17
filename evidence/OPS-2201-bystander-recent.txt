@@ -1,0 +1,8 @@
+=== Bystander probe: /api/patients/recent during OPS-2201 search load (clean restart) ===
+17 Agosti 2026 03:05:28 alasiri EAT
+recent probe 1: HTTP 503 time_total=0.126731s size=84B
+recent probe 2: HTTP 503 time_total=0.117361s size=84B
+recent probe 3: HTTP 503 time_total=0.121658s size=84B
+recent probe 4: HTTP 503 time_total=0.113891s size=84B
+recent probe 5: HTTP 503 time_total=0.140930s size=84B
+search probe: HTTP 503 time_total=0.130898s size=84B

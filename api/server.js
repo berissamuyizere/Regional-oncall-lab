@@ -54,7 +54,57 @@ const dbErrorsTotal = new client.Counter({
   registers: [register],
 });
 
+const loadShedTotal = new client.Counter({
+  name: 'load_shed_total',
+  help: 'Requests rejected because the service is at capacity',
+  labelNames: ['route', 'reason'],
+  registers: [register],
+});
+
+// ---------------------------------------------------------------------------
+// Bounded in-flight gate (OPS-2202) — fail fast with 503 instead of queuing
+// unbounded work when a surge exceeds what the app can serve.
+// ---------------------------------------------------------------------------
+const MAX_INFLIGHT = Number(process.env.MAX_INFLIGHT || 250);
+let inflight = 0;
+
+function trackInflight(req, res, next) {
+  if (req.path === '/health' || req.path === '/metrics') {
+    return next();
+  }
+
+  if (inflight >= MAX_INFLIGHT) {
+    const route = req.path.startsWith('/api/') ? req.path.split('/').slice(0, 4).join('/') : req.path;
+    loadShedTotal.inc({ route, reason: 'inflight_cap' });
+    res.set('Retry-After', '1');
+    return res.status(503).json({
+      error: 'OVERLOADED',
+      message: 'Service temporarily overloaded; try again shortly',
+    });
+  }
+
+  inflight += 1;
+  let released = false;
+  const release = () => {
+    if (!released) {
+      released = true;
+      inflight -= 1;
+    }
+  };
+  res.on('finish', release);
+  res.on('close', release);
+  next();
+}
+
+// ---------------------------------------------------------------------------
+// Export concurrency cap (OPS-2204) — streaming bounds memory per request,
+// but many concurrent streams still saturate bandwidth and CPU.
+// ---------------------------------------------------------------------------
+const MAX_CONCURRENT_EXPORTS = Number(process.env.MAX_CONCURRENT_EXPORTS || 3);
+let activeExports = 0;
+
 // Per-request timing + counting middleware
+app.use(trackInflight);
 app.use((req, res, next) => {
   const end = httpRequestDuration.startTimer();
   res.on('finish', () => {
@@ -163,6 +213,26 @@ function notifyBedRegistry(_hospitalId) {
 // Full patient export for the analytics/ETL team.
 // ---------------------------------------------------------------------------
 app.get('/api/patients/export', async (_req, res) => {
+  if (activeExports >= MAX_CONCURRENT_EXPORTS) {
+    loadShedTotal.inc({ route: '/api/patients/export', reason: 'export_cap' });
+    res.set('Retry-After', '5');
+    return res.status(503).json({
+      error: 'EXPORT_BUSY',
+      message: 'Too many concurrent exports; retry later',
+    });
+  }
+
+  activeExports += 1;
+  let exportReleased = false;
+  const releaseExport = () => {
+    if (!exportReleased) {
+      exportReleased = true;
+      activeExports -= 1;
+    }
+  };
+  res.on('finish', releaseExport);
+  res.on('close', releaseExport);
+
   let conn;
   try {
     const pool = getPool();

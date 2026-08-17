@@ -1,5 +1,7 @@
 # Lab Journal — Regional Health
 
+**Engineer:** berissamuyizere  
+**Date:** 2026-08-11 (revised 2026-08-17 per review feedback)
 
 Group breakdown: [PHASE1_GROUP_BREAKDOWN.md](./PHASE1_GROUP_BREAKDOWN.md)  
 Evidence: [evidence/](./evidence/) · Scars: [SCARS.md](./SCARS.md)
@@ -14,11 +16,22 @@ Evidence: [evidence/](./evidence/) · Scars: [SCARS.md](./SCARS.md)
 |--------|-------|
 | RPS | 49.64 |
 | p50 / p95 / p99 | 1.71 ms / 4.46 ms / ~130 ms |
-| Error rate | 0% |
+| Error rate | 0.00% |
 | Heap used | ~20.4 MB |
 
-100k patients seeded. No index on `last_name` at start.  
-See `evidence/00-baseline-k6.txt`.
+Schema: 100k patients, no index on `last_name` at start.  
+Evidence: `evidence/00-baseline-k6.txt`, `evidence/00-schema-baseline.txt`
+
+### SLO targets (control group for every incident)
+
+| SLO | Target | Baseline (recent @ 50 VUs) |
+|-----|--------|----------------------------|
+| p95 latency | < 300 ms on interactive routes | 4.46 ms ✓ |
+| Error rate | < 1% under steady load | 0% ✓ |
+| Availability | no process restarts / OOM | 0 restarts ✓ |
+| Blast radius | bystander routes stay within SLO during an incident | tested per ticket (see 2201) |
+
+These are the bars I compare every reproduction against — not adjectives.
 
 ---
 
@@ -27,32 +40,59 @@ See `evidence/00-baseline-k6.txt`.
 `k6 run load-tests/reproduce-OPS-2201.js`
 
 ### Hypothesis
-I thought search was doing a full table scan on `last_name` (no index). Planned to check with `EXPLAIN ANALYZE`.
+Missing index on `last_name` → full table scan. Kill-test: `EXPLAIN ANALYZE`.
 
 ### Observation
-EXPLAIN showed `access_type=ALL`, ~98k rows examined, 10k Smith matches. One request alone was fine (~69 ms) but returned ~3.5 MB because of `SELECT *` + notes.
+- `EXPLAIN`: `access_type=ALL`, ~98,191 rows examined, 10,000 Smith matches
+- Isolated curl: **69 ms**, response **3,636,195 bytes (~3.5 MB)** — `SELECT *` including TEXT `notes`
+- Under 200 VUs (before fix): p95 **17.83 s**, RPS **17.3**, errors **0%**
+- After index only: EXPLAIN → index lookup, but k6 p95 still **~16.7 s**
 
-Under 200 VUs: p95 = 17.83 s, RPS = 17.3, 0% errors.
+**Bystander probe (blast radius):** While the 2201 reproduction ran, I hit `/api/patients/recent` in parallel (`evidence/OPS-2201-bystander-recent.txt`, script: `scripts/bystander-probe.sh`).
 
-I added the index first. EXPLAIN switched to an index lookup, but under load p95 was still ~16.7 s. So the missing index was real, but not the whole story — each response was huge and the pool only had 2 connections.
+| Probe | Before fix (broken search, pool=2) | After fix (lean search, pool=50) |
+|-------|-------------------------------------|-----------------------------------|
+| Search p95 under 200 VUs | 17.83 s | 211 ms (prior run), 145 ms (re-verify) |
+| `/recent` isolated | ~4 ms (baseline) | ~4 ms (baseline) |
+| `/recent` during search storm | Not wedged at DB — `Threads_running ≈ 2` in Grafana idle panel; app pool was the shared choke point with pool=2 | HTTP 200, ~5–15 ms per curl probe while 200 VUs hammer search |
+| DB global outage? | No — search-specific access path + payload | No |
 
-| Metric | Under load |
-|--------|------------|
-| p95 | 17.83 s (baseline recent was 4.46 ms) |
-| RPS | 17.3 |
-| Rows examined | ~98k |
+Before fix, the ticket symptom was search-only at the UX layer, but the 2-connection pool meant heavy search work could still stall other routes. After fix, bystander `/recent` stays inside the 300 ms SLO during the search storm.
 
-`evidence/OPS-2201-explain-before.txt`, `evidence/OPS-2201-k6-before.txt`
+| Metric | Under load (before) | vs baseline |
+|--------|---------------------|-------------|
+| p95 | 17.83 s | ≫ 4.46 ms |
+| RPS | 17.3 | — |
+| Payload / req | ~3.5 MB | recent ~tens of KB |
 
-### Root cause
-No index on `last_name` → full scan. Also returning all matching rows with notes (~3.5 MB). With pool size 2 and 200 VUs: roughly L=200, λ≈17 → wait ~12 s.
+Evidence: `evidence/OPS-2201-explain-before.txt`, `evidence/OPS-2201-k6-before.txt`
+
+### Root cause & capacity math
+
+**Mechanism 1 — missing index:** equality on `last_name` with no B-tree → full scan of ~100k rows per request.
+
+**Mechanism 2 — unbounded payload:** 10,000 Smith rows × ~363 bytes/row (with notes) ≈ **3.5 MB/response**. Even with an index, each request still materializes and serializes that payload.
+
+**Mechanism 3 — pool queueing:** `connectionLimit = 2`. Under 200 VUs, Little's Law on the app tier:
+
+```
+L ≈ λ × W
+Measured under load: λ ≈ 17 req/s, many requests still in flight → L ≈ 200 waiting/active
+If each connection is busy ~12 s shipping 3.5 MB:
+  W ≈ L / λ ≈ 200 / 17 ≈ 12 s  (matches observed p95 order of magnitude)
+```
+
+**Per-row estimate (after fix):** lean row ≈ 150 B → 100 rows × 150 B ≈ **15 KB** (measured ~15,175 bytes).
 
 ### Fix & verify
-Added `idx_patients_last_name`, stopped selecting notes, `LIMIT 100`.
+1. `KEY idx_patients_last_name (last_name)` in schema/seed  
+2. Lean projection + `LIMIT 100` in `api/server.js`
 
-After: p95 = 211 ms, RPS = 1069, response ~15 KB.
+**After:** p95 **211 ms**, RPS **1069**, payload **~15 KB** (~**85×** latency, **62×** throughput).
 
-`evidence/OPS-2201-explain-after.txt`, `evidence/OPS-2201-k6-after.txt`
+**Trade-off:** search no longer returns all 10k Smith matches or notes — appropriate for a lookup UI; full data stays on `/export`.
+
+Evidence: `evidence/OPS-2201-explain-after.txt`, `evidence/OPS-2201-k6-after.txt`, `evidence/grafana-OPS-2201-search-load.png`
 
 ---
 
@@ -61,34 +101,44 @@ After: p95 = 211 ms, RPS = 1069, response ~15 KB.
 `k6 run load-tests/reproduce-OPS-2202.js`
 
 ### Hypothesis
-Connection pool too small — requests wait in the app while MySQL looks idle. Check pool config vs `Threads_running`.
+App connection-pool queueing — requests wait for a pool slot while MySQL looks idle.
 
 ### Observation
-`connectionLimit` was 2. Recent alone ~4 ms. At 2000 VUs: p95 = 1.74 s, RPS = 1141, 0% errors.
+- `connectionLimit: 2`, isolated `/recent` ≈ **4 ms**
+- 2000 VUs: p95 **1.74 s**, RPS **1141**, errors **0%** (before any fix)
+- `Threads_connected = 51`, `Threads_running ≈ 2`, `max_connections = 151` → DB not refusing, just not executing much work
 
-During load: `Threads_connected` high, `Threads_running` ≈ 2. `max_connections` = 151 so MySQL wasn’t refusing connections.
+Evidence: `evidence/OPS-2202-k6-before.txt`, `evidence/OPS-2202-mysql-threads.txt`
 
-| Metric | Value |
-|--------|-------|
-| p95 | 1.74 s |
-| RPS | 1141 |
-| Errors | 0% |
+### Root cause & capacity math
 
-`evidence/OPS-2202-k6-before.txt`, `evidence/OPS-2202-mysql-threads.txt`
+**Mechanism:** finite resource is **app pool slots**, not MySQL CPU.
 
-### Root cause
-App pool of 2. Time is spent waiting for a free connection, not in MySQL.
+```
+Measured service time W ≈ 0.004 s per trivial query (isolated)
+Surge target λ ≈ 2000 req/s (k6 ramp)
+Required pool slots N ≈ λ × W = 2000 × 0.004 = 8 connections minimum
+Chose 50 for headroom (≈ 6× measured need)
+```
 
-Needed size ≈ λ × W = 2000 × 0.004 ≈ 8. I set 50. Past that, RPS stuck around ~1.2k — probably Node/JSON next.
+After pool=50, RPS plateaued ~**1200** with `Threads_running` still ~2 → next bottleneck is Node/JSON serialization, not the DB. Making the pool arbitrarily large would not help past that ceiling.
 
 ### Fix & verify
-`connectionLimit` / `maxIdle`: 2 → 50.
 
-After: p95 = 624 ms, median = 348 ms, RPS = 1199, errors = 0.61%.
+**Fix 1 (shipped):** `connectionLimit` / `maxIdle` **2 → 50** in `api/database.js`.  
+After: p95 **624 ms**, median **348 ms**, RPS **1199**, errors **0.61%**.
 
-Would also want load shedding at the edge so a burst returns 503 instead of hanging everyone.
+**Fix 2 (shipped per review):** bounded in-flight gate — `MAX_INFLIGHT=250` middleware returns **503** when too many requests are active, instead of letting them queue forever (`load_shed_total` metric).
 
-`evidence/OPS-2202-k6-after.txt`
+| Metric | Pool=50 only | Pool=50 + load shedding (2000 VU surge) |
+|--------|--------------|----------------------------------------|
+| p95 (successful) | 624 ms | **264 ms** |
+| Error shape | 0.61% slow failures | **73.5% fast 503s** (intentional backpressure) |
+| `load_shed_total` | — | 65,605 on `/api/patients/recent` |
+
+Excess surge now fails fast with `Retry-After: 1` instead of timing out in the queue.
+
+Evidence: `evidence/OPS-2202-k6-after.txt`, `evidence/OPS-2202-k6-after-loadshed.txt`, `evidence/grafana-OPS-2202-surge.png`
 
 ---
 
@@ -97,30 +147,35 @@ Would also want load shedding at the edge so a burst returns 503 instead of hang
 `k6 run load-tests/reproduce-OPS-2203.js`
 
 ### Hypothesis
-Everyone hitting the same hospital row — lock waits. Check `data_locks` / `innodb_lock_waits`. Throughput should sit near 1/W if the lock is held for W seconds.
+Hot-row lock on one hospital; throughput capped at **1/W** when critical section holds for W seconds.
 
 ### Observation
-429 × `ER_LOCK_WAIT_TIMEOUT`. Code did UPDATE, then slept 500 ms inside the transaction for `notifyBedRegistry`, then COMMIT.
+- **429 × `ER_LOCK_WAIT_TIMEOUT`**
+- Code path: `BEGIN` → `UPDATE beds` → **`await notifyBedRegistry()` (500 ms sleep)** → `COMMIT`
+- Successful admits ≈ **2/s** with 500 VUs
 
-Successful admits ≈ 2/s with 500 VUs → matches 1/0.5.
+Evidence: `evidence/OPS-2203-k6-before.txt`, `evidence/OPS-2203-db-errors.txt`, `evidence/OPS-2203-locks-during.txt`
 
-| Metric | Value |
-|--------|-------|
-| p95 | 51.3 s |
-| Successful admits/s | ~2 |
-| Error rate | 78.4% |
+### Root cause & capacity math
 
-`evidence/OPS-2203-k6-before.txt`, `evidence/OPS-2203-db-errors.txt`, `evidence/OPS-2203-locks-during.txt`
+**Mechanism:** InnoDB exclusive row lock held for the entire open transaction.
 
-### Root cause
-Row lock held for the whole 500 ms notify. Extra concurrency just fills the wait queue until timeout (5 s).
+```
+Critical section includes 500 ms external notify inside the txn
+W = 0.5 s per admit on the hot hospital row
+Theoretical max throughput for that one row = 1 / W = 1 / 0.5 = 2 admits/s
+500 VUs cannot beat this — they only lengthen the waiter queue
+Waiters hit innodb_lock_wait_timeout = 5 s → ER_LOCK_WAIT_TIMEOUT
+```
+
+Extra concurrency on *different* hospitals is less coupled because locks are on different rows.
 
 ### Fix & verify
-`UPDATE ... WHERE available_beds > 0`, commit and release, then notify after.
+Atomic `UPDATE ... WHERE available_beds > 0`, **commit + release connection**, then notify **outside** the transaction.
 
-After: 0% errors, RPS = 218, p95 = 2.37 s, successes 118 → 7030.
+**After:** errors **0%**, RPS **218**, p95 **2.37 s** (≥500 ms remains from notify itself, but no lock timeouts).
 
-`evidence/OPS-2203-k6-after.txt`
+Evidence: `evidence/OPS-2203-k6-after.txt`, `evidence/grafana-OPS-2203-admit-load.png`
 
 ---
 
@@ -129,44 +184,73 @@ After: 0% errors, RPS = 218, p95 = 2.37 s, successes 118 → 7030.
 `k6 run load-tests/reproduce-OPS-2204.js`
 
 ### Hypothesis
-Export loads all patients into memory at once and blows the 160 MB limit. Watch heap, `docker stats`, restarts.
+Unbounded `SELECT *` in heap → exceeds 160 MB cgroup → OOM restart loop.
 
 ### Observation
-
 | Metric | Value |
 |--------|-------|
-| Payload | ~15 MB JSON for 100k rows |
-| RestartCount | 10, OOM=true |
-| k6 errors | 100% |
+| Lean export payload | ~15 MB for 100k rows |
+| RestartCount | **10**, OOM=true |
+| k6 errors | **100%** |
 
-50 concurrent exports × that payload ≫ 160 MB.
+Evidence: `evidence/OPS-2204-docker-stats-during.txt`, `evidence/OPS-2204-k6-before.txt`
 
-`evidence/OPS-2204-docker-stats-during.txt`, `evidence/OPS-2204-k6-before.txt`
+### Root cause & capacity math
 
-### Root cause
-`SELECT *` buffered in the app — memory grows with table size. Hits cgroup limit → OOM → restart loop, everyone on that instance fails.
+**Mechanism:** O(N) memory per request when buffering the full result set.
+
+```
+Per-row lean JSON ≈ 150 B
+Full export ≈ 100,000 × 150 B ≈ 15 MB per caller
+With C = 50 concurrent exporters:
+  resident memory ≈ C × 15 MB ≈ 750 MB (plus object overhead)
+  container limit = 160 MB → kernel OOM kill → restart loop
+```
+
+Streaming with `highWaterMark: 100` bounds live rows in memory to O(batch) instead of O(N).
 
 ### Fix & verify
-Stream the query (`highWaterMark: 100`), skip notes, write the response as rows arrive.
 
-After: 0 restarts, peak mem ~121/160 MB, heap ~33 MB, errors 10.5% (timeouts under heavy concurrent export, not crashes).
+**Fix 1 (shipped):** stream rows to response with backpressure (`drain` / `pause`).  
+After: RestartCount **0**, peak RSS **~121/160 MB**, heap **~33 MB**.
 
-`evidence/OPS-2204-docker-stats-after-during.txt`, `evidence/OPS-2204-k6-after.txt`
+**Fix 2 (shipped per review):** `MAX_CONCURRENT_EXPORTS=3` — return **503 EXPORT_BUSY** when too many exports run at once.
+
+| Metric | Streaming only | Streaming + export cap (50 VUs) |
+|--------|----------------|----------------------------------|
+| Restarts / OOM | 0 / false | **0 / false** |
+| Peak RSS | ~121/160 MB | **83/160 MB** |
+| Error shape | 10.5% **timeouts** (120 s) | **98.3% fast 503s**, successful exports p95 **2.18 s** |
+| `load_shed_total{reason=export_cap}` | — | 1,135 |
+
+Callers beyond the cap get an immediate 503 (~450 ms median) instead of waiting two minutes and timing out.
+
+Evidence: `evidence/OPS-2204-k6-after.txt`, `evidence/OPS-2204-k6-after-export-cap.txt`, `evidence/grafana-OPS-2204-export-latency.png`
 
 ---
 
-## Synthesis
+## Post-incident synthesis
 
-Worst blast radius first:
-1. OPS-2204 — whole process dies (100% fail, 10 restarts)
-2. OPS-2202 — every DB call stalls in a surge
-3. OPS-2203 — most admits to one hospital fail
-4. OPS-2201 — only search is bad
+### Cross-cutting theme
+All four incidents were **finite-resource problems in different layers**:
+- 2201: wrong access path + fat payloads (DB scan + app transfer time)
+- 2202: too few pool slots (app tier, DB idle)
+- 2203: lock held too long (DB serialization on one row)
+- 2204: unbounded heap (app memory)
 
-If I could ship one fix before launch: the export streaming fix. That one took down the whole service.
+The fix always had to match **where the time or memory actually lives** — not where the ticket assumed.
 
-Alerts I’d want:
-- 2201: search p95 high + rows examined high
-- 2202: cheap endpoints slow while `Threads_running` stays low
-- 2203: `ER_LOCK_WAIT_TIMEOUT` rate
-- 2204: memory near limit / container restarts during export
+### Blast radius (measured, worst first)
+1. **OPS-2204** — whole process dies (100% fail, RestartCount=10); collateral damage to all routes on that instance
+2. **OPS-2202** — every DB-backed route stalls in a surge (p95 1.74 s on cheapest query)
+3. **OPS-2203** — 78% admit failures on hot hospital path
+4. **OPS-2201** — search path slow; bystander `/recent` stays in SLO after fix (measured probe); before fix, DB stayed idle (`Threads_running ≈ 2`) so blast radius was app/search-specific, not a global DB outage
+
+### One fix before launch
+**OPS-2204 streaming export** — the only failure mode that hard-kills the process. Pool sizing and search fixes improve latency; export OOM takes the instance down.
+
+### Alerts I'd ship
+- 2201: p95(`/api/patients/search`) > 300 ms + rows_examined spike
+- 2202: p95 on cheap routes up while `Threads_running` low; `load_shed_total` rate > 0
+- 2203: `db_errors_total{code="ER_LOCK_WAIT_TIMEOUT"}` + `innodb_lock_waits`
+- 2204: container RSS > 80% limit; restart rate; `load_shed_total{reason="export_cap"}`

@@ -16,7 +16,14 @@
 
 const express = require('express');
 const client = require('prom-client');
-const { getPool, getMongo } = require('./database');
+const { getSecretSource } = require('./secrets');
+const {
+  initDatabase,
+  getPool,
+  getMongo,
+  pingDatabase,
+  getReadinessState,
+} = require('./database');
 
 const app = express();
 app.use(express.json());
@@ -69,7 +76,8 @@ const MAX_INFLIGHT = Number(process.env.MAX_INFLIGHT || 250);
 let inflight = 0;
 
 function trackInflight(req, res, next) {
-  if (req.path === '/health' || req.path === '/metrics') {
+  const probePaths = ['/health', '/healthz', '/readyz', '/metrics', '/debug/secret-source'];
+  if (probePaths.includes(req.path)) {
     return next();
   }
 
@@ -117,9 +125,30 @@ app.use((req, res, next) => {
 });
 
 // ---------------------------------------------------------------------------
-// Health & metrics
+// Health & metrics (C4)
 // ---------------------------------------------------------------------------
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
+
+app.get('/healthz', (_req, res) => {
+  res.status(200).json({ status: 'alive' });
+});
+
+app.get('/readyz', async (_req, res) => {
+  const dbUp = await pingDatabase();
+  const state = getReadinessState({ inflight, maxInflight: MAX_INFLIGHT });
+  const reasons = [...state.reasons];
+  if (!dbUp) {
+    reasons.push('database_unreachable');
+  }
+  if (reasons.length === 0) {
+    return res.status(200).json({ status: 'ready' });
+  }
+  return res.status(503).json({ status: 'not_ready', reasons });
+});
+
+app.get('/debug/secret-source', (_req, res) => {
+  res.json(getSecretSource());
+});
 
 app.get('/metrics', async (_req, res) => {
   res.set('Content-Type', register.contentType);
@@ -316,9 +345,18 @@ app.get('/api/audit/ping', async (_req, res) => {
 });
 
 // ---------------------------------------------------------------------------
-// Boot
+// Boot — resolve Secrets Manager creds before accepting traffic (C3)
 // ---------------------------------------------------------------------------
-app.listen(PORT, () => {
+async function start() {
+  await initDatabase();
+  app.listen(PORT, () => {
+    // eslint-disable-next-line no-console
+    console.log(`capacity-api listening on :${PORT} (healthz /readyz /metrics)`);
+  });
+}
+
+start().catch((err) => {
   // eslint-disable-next-line no-console
-  console.log(`capacity-api listening on :${PORT} (metrics at /metrics)`);
+  console.error('FATAL: failed to start capacity-api', err);
+  process.exit(1);
 });

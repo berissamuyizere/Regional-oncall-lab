@@ -7,7 +7,7 @@ Group `develop` is complete (Aiven data, no ALB, golden CI, Aiven seed). This in
 - [x] App: Secrets Manager boot, `/healthz` `/readyz` `/debug/secret-source`, Aiven TLS
 - [x] Terraform root `terraform/envs/berissa/` → group `develop` modules
 - [x] Makefile / seed / verify aligned with group (AIVEN_* → TF_VAR_*)
-- [x] Golden CI (`.github/workflows/pr.yml` + `ci.yml`)
+- [x] C5 scanner CI (gitleaks / trivy / zizmor / image scan) — deploy is group + local `make up`
 - [x] `CONTRIBUTIONS.md` with authored PRs #2 #4 #6 + reviews
 - [x] `FIDELITY.md`, `REHOSTING-INDIVIDUAL.md`, evidence scaffolding
 
@@ -22,19 +22,15 @@ source scripts/load-lab-env.sh
 
 Then:
 
-1. Commit + push (when you ask) → CI `deploy-and-verify` on `main`
-2. Capture evidence folders + 3 red gate PRs
+1. Commit + push → C5 scanner CI should go green on `main`
+2. Capture evidence folders + 3 red gate PRs (against this repo’s scanner CI)
 3. Incident replay + Loom
 4. Submit individual repo + group repo + Loom
 
-## GitHub secrets checklist
+## Local / Aiven secrets (for `make up`, not required by CI anymore)
 
-| Secret | Required |
-|--------|----------|
-| `LOCALSTACK_AUTH_TOKEN` | yes |
-| `AIVEN_HOST` | yes |
-| `AIVEN_PORT` | yes |
-| `AIVEN_PASSWORD` | yes |
-| `AIVEN_USER` | optional (`avnadmin`) |
-| `AIVEN_DB` | optional (`capacity_lab`) |
-| `AIVEN_CA_PEM` | optional (app uses TLS REQUIRED without it) |
+| Secret / env | Required for |
+|--------------|--------------|
+| `LOCALSTACK_AUTH_TOKEN` | local `make up` |
+| `AIVEN_HOST` / `AIVEN_PORT` / `AIVEN_PASSWORD` | local `make up` |
+| `AIVEN_USER` / `AIVEN_DB` | optional |

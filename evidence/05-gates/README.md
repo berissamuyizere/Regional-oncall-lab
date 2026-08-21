@@ -14,4 +14,6 @@ Three tools, three deliberately red PRs, then a fix commit each.
 - **trivy config:** runtime drift; LocalStack ignoring custom SGs.
 - **zizmor:** a malicious commit already at a pinned SHA.
 
-Open PRs against this individual repo after CI is on `main`. Attach scanner outputs in this folder.
+Open PRs against this individual repo; scanner CI (`.github/workflows/ci.yml`) must go red, then fix. Attach scanner outputs in this folder.
+
+Full LocalStack apply/seed runs locally via `make up` (or on the group golden pipeline) — not required in this repo’s Actions.

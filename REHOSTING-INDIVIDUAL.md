@@ -48,7 +48,7 @@ make verify TF_WHO=berissa
 | Health probes | `/healthz`, `/readyz`, `/debug/secret-source` |
 | Terraform root | `terraform/envs/berissa/` → group `develop` modules |
 | Seed / verify / Makefile | mirrors group C1/C2/C8 |
-| Golden CI | `.github/workflows/{pr,ci}.yml` |
+| Golden CI | `.github/workflows/ci.yml` — C5 scanners only (deploy is group + local `make up`) |
 | Group contributions | `CONTRIBUTIONS.md` |
 | Fidelity notes | `FIDELITY.md` |
 

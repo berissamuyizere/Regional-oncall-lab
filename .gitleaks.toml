@@ -1,0 +1,11 @@
+title = "Regional-oncall-lab"
+
+# Generated during make up / make verify — do not false-fail C8.
+[allowlist]
+paths = [
+  '''(^|/)evidence/''',
+  '''(^|/)\.terraform/''',
+  '''(^|/)\.tflocal/''',
+  '''(^|/)node_modules/''',
+  '''(^|/)rehosting-capacity-lab/''',
+]

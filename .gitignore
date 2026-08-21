@@ -20,3 +20,22 @@ Thumbs.db
 # Logs / test output
 *.log
 load-tests/results/
+
+# Terraform / LocalStack / Aiven secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform/envs/*/terraform.tfvars
+!terraform/envs/*/terraform.tfvars.example
+.aiven/
+secrets/*.pem
+secrets/*.crt
+*.pem
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Starter pack (reference only — do not submit)
+rehosting-capacity-lab/

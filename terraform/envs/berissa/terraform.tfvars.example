@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars — or rely on AIVEN_* / TF_VAR_* from the environment.
+# DO NOT COMMIT real values.
+
+# db_host / db_port / db_password come from make up via AIVEN_* exports.
+# Set app AMI after building the image:
+
+# app_ami_id = "ami-xxxxxxxxxxxx"
+
+# Optional when EC2 public IP is not reachable from this host:
+# app_url_override = "http://127.0.0.1:3000"

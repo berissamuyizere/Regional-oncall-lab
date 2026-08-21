@@ -1,0 +1,49 @@
+groups:
+  - name: regional-health-incidents
+    rules:
+      - alert: OPS2201SearchP95High
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket{route="/api/patients/search"}[5m])) by (le)
+          ) > 0.3
+        for: 2m
+        labels:
+          severity: warning
+          incident: OPS-2201
+        annotations:
+          summary: Patient search p95 above 300ms SLO
+          description: Search latency suggests missing index, fat payload, or pool queueing.
+
+      - alert: OPS2202RecentP95High
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket{route="/api/patients/recent"}[5m])) by (le)
+          ) > 0.3
+        for: 2m
+        labels:
+          severity: warning
+          incident: OPS-2202
+        annotations:
+          summary: Cheap /recent route slow under surge
+          description: App-side bottleneck (pool or in-flight cap) while DB may look idle.
+
+      - alert: OPS2203LockWaitTimeouts
+        expr: |
+          increase(db_errors_total{code="ER_LOCK_WAIT_TIMEOUT"}[5m]) > 0
+        for: 1m
+        labels:
+          severity: critical
+          incident: OPS-2203
+        annotations:
+          summary: InnoDB lock wait timeouts on admit path
+          description: Hot-row serialization — check transaction hold time.
+
+      - alert: OPS2204ProcessDownOrOOM
+        expr: up{job="capacity-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          incident: OPS-2204
+        annotations:
+          summary: capacity-api target down
+          description: Process restart or OOM — check memory vs cgroup limit during export load.

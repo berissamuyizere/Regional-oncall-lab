@@ -23,6 +23,10 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -213,7 +217,10 @@ jobs:
           HCL
       - run: make bootstrap
       - run: tflocal -chdir="$TF_DIR" init -backend-config=backend.hcl
-      - run: make up
+      - name: Terraform apply
+        run: make apply
+      - name: Seed Aiven (10k patients)
+        run: make seed
       - name: Run scanned image on runner (mock EC2)
         if: env.EC2_DOCKER != '1'
         env:

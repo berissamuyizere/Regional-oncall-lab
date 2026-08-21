@@ -36,7 +36,7 @@ export TF_VAR_db_username ?= $(or $(AIVEN_USER),avnadmin)
 export TF_VAR_db_password ?= $(AIVEN_PASSWORD)
 export TF_VAR_db_name     ?= $(or $(AIVEN_DB),capacity_lab)
 
-.PHONY: help up down verify seed fmt bootstrap localstack-up localstack-down check-token check-tfdir check-aiven
+.PHONY: help up down verify seed apply fmt bootstrap localstack-up localstack-down check-token check-tfdir check-aiven
 
 help:
 	@echo "Targets:"
@@ -57,6 +57,9 @@ check-aiven:
 	  echo "FAIL: AIVEN_HOST is not set. Copy the hostname from your Aiven MySQL service page." >&2; \
 	  exit 1; \
 	}
+	@case "$${AIVEN_HOST}" in \
+	  *://*) echo "FAIL: AIVEN_HOST must be the Host field only, not the Service URI." >&2; exit 1 ;; \
+	esac
 	@test -n "$${AIVEN_PORT:-}" || { \
 	  echo "FAIL: AIVEN_PORT is not set. Copy the port from your Aiven MySQL service page." >&2; \
 	  exit 1; \
@@ -92,13 +95,15 @@ localstack-down:
 bootstrap: localstack-up
 	@$(ROOT)/bootstrap/tfstate.sh
 
-up: check-token check-aiven check-tfdir bootstrap
+# Split so CI can fail distinctly on apply vs seed.
+apply: check-token check-aiven check-tfdir
 	@mkdir -p "$(EVIDENCE_IAC)"
 	$(TF) init -backend-config=backend.hcl
 	$(TF) apply -auto-approve | tee "$(EVIDENCE_IAC)/apply.log"
 	$(TF) plan -no-color -detailed-exitcode > "$(EVIDENCE_IAC)/plan-after-apply.txt" \
 	  || { echo "FAIL: plan after apply is not empty — see $(EVIDENCE_IAC)/plan-after-apply.txt" >&2; exit 1; }
-	@$(ROOT)/scripts/seed.sh
+
+up: check-token check-aiven check-tfdir bootstrap apply seed
 	@echo ">> make up complete. Run: make verify"
 
 seed: check-token check-aiven check-tfdir

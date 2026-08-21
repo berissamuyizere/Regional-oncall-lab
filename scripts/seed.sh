@@ -2,8 +2,8 @@
 # =============================================================================
 # scripts/seed.sh — C2: schema + 10k patients onto Aiven MySQL via mysqldump
 # -----------------------------------------------------------------------------
-# Credentials come from Secrets Manager (never from git). Optional AIVEN_CA_PATH
-# for VERIFY_CA; otherwise REQUIRED TLS. Retries while free-plan Aiven wakes.
+# Credentials come from Secrets Manager (never from git).
+# Ubuntu CI installs MariaDB as `mysql` — it rejects MySQL's --ssl-mode flags.
 # =============================================================================
 set -euo pipefail
 
@@ -23,6 +23,7 @@ need awslocal
 need jq
 need mysql
 need docker
+need python3
 
 if [[ ! -d "${TF_DIR}" ]]; then
   echo "FAIL: no Terraform root at ${TF_DIR}" >&2
@@ -33,19 +34,80 @@ mkdir -p "${EVIDENCE}"
 exec > >(tee -a "${EVIDENCE}/seed.log") 2>&1
 
 echo ">> reading Terraform outputs from ${TF_DIR}"
-pushd "${TF_DIR}" >/dev/null
-SECRET_ARN="$(terraform output -raw secret_arn 2>/dev/null || tflocal output -raw secret_arn)"
-popd >/dev/null
+if command -v tflocal >/dev/null 2>&1; then
+  SECRET_ARN="$(tflocal -chdir="${TF_DIR}" output -raw secret_arn)"
+else
+  SECRET_ARN="$(terraform -chdir="${TF_DIR}" output -raw secret_arn)"
+fi
 
 echo ">> fetching DB credentials from Secrets Manager ${SECRET_ARN}"
 CREDS_JSON="$(awslocal secretsmanager get-secret-value \
   --secret-id "${SECRET_ARN}" --query SecretString --output text)"
-DB_USER="$(echo "${CREDS_JSON}" | jq -r .username)"
-DB_PASS="$(echo "${CREDS_JSON}" | jq -r .password)"
-ENDPOINT="$(echo "${CREDS_JSON}" | jq -r .host)"
-PORT="$(echo "${CREDS_JSON}" | jq -r .port)"
-DB_NAME="$(echo "${CREDS_JSON}" | jq -r .dbname)"
+DB_USER="$(echo "${CREDS_JSON}" | jq -r '.username // empty')"
+DB_PASS="$(echo "${CREDS_JSON}" | jq -r '.password // empty')"
+ENDPOINT="$(echo "${CREDS_JSON}" | jq -r '.host // empty')"
+PORT="$(echo "${CREDS_JSON}" | jq -r '.port // empty')"
+DB_NAME="$(echo "${CREDS_JSON}" | jq -r '.dbname // empty')"
 unset CREDS_JSON
+
+# Parse host:port / URI mistakes from Secrets Manager / pasted AIVEN_HOST.
+parsed="$(
+  RAW_HOST="${ENDPOINT}" RAW_PORT="${PORT}" python3 - <<'PY'
+import os, socket, sys
+from urllib.parse import urlparse
+
+raw_host = os.environ.get("RAW_HOST", "")
+raw_port = os.environ.get("RAW_PORT", "")
+host = raw_host.strip().strip('"').strip("'")
+port = str(raw_port).strip().strip('"').strip("'")
+
+if "://" in host:
+    u = urlparse(host)
+    host = u.hostname or ""
+    if u.port:
+        port = str(u.port)
+
+if host.count(":") == 1 and not host.startswith("["):
+    h, p = host.rsplit(":", 1)
+    if p.isdigit():
+        host, port = h, p
+
+host = host.strip().split("/")[0]
+port = port.strip()
+
+def shape():
+    return (
+        f"host_len={len(host)} dots={host.count('.')} space={int(' ' in host)} "
+        f"slash={int('/' in raw_host)} scheme={int('://' in raw_host)} "
+        f"looks_aiven={int(host.endswith(('.aivencloud.com', '.aiven.io')))} "
+        f"port={port!r} port_digits={port.isdigit()}"
+    )
+
+if not host or host in {"null", "None", "undefined"}:
+    print(f"FAIL: Secrets Manager host is empty after parse ({shape()})", file=sys.stderr)
+    sys.exit(2)
+if not port.isdigit():
+    print(f"FAIL: Secrets Manager port is not a number ({shape()})", file=sys.stderr)
+    sys.exit(2)
+
+try:
+    socket.getaddrinfo(host, int(port), type=socket.SOCK_STREAM)
+except socket.gaierror as err:
+    print(f"FAIL: AIVEN_HOST does not resolve in DNS ({err}; {shape()})", file=sys.stderr)
+    print(
+        "Set GitHub secret AIVEN_HOST to the Aiven Host field only "
+        "(e.g. mysql-….a.aivencloud.com), not the Service URI, not host:port.",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+
+print(host)
+print(port)
+PY
+)" || exit 1
+ENDPOINT="$(echo "${parsed}" | sed -n '1p')"
+PORT="$(echo "${parsed}" | sed -n '2p')"
+echo ">> Aiven DNS resolved (port=${PORT})"
 
 # Prefer secrets/aiven-ca.pem (group convention) then .aiven/ca.pem
 if [[ -z "${AIVEN_CA_PATH:-}" ]]; then
@@ -56,35 +118,73 @@ if [[ -z "${AIVEN_CA_PATH:-}" ]]; then
   fi
 fi
 
+# Ubuntu CI `mysql-client` is MariaDB — it does not support --ssl-mode.
+echo ">> mysql client: $(mysql --version)"
 ssl_args=()
-if [[ -n "${AIVEN_CA_PATH:-}" ]]; then
-  if [[ ! -f "${AIVEN_CA_PATH}" ]]; then
-    echo "FAIL: AIVEN_CA_PATH=${AIVEN_CA_PATH} is not a file" >&2
-    exit 1
+if mysql --help 2>/dev/null | grep -q -- '--ssl-mode'; then
+  if [[ -n "${AIVEN_CA_PATH:-}" ]]; then
+    if [[ ! -f "${AIVEN_CA_PATH}" ]]; then
+      echo "FAIL: AIVEN_CA_PATH=${AIVEN_CA_PATH} is not a file" >&2
+      exit 1
+    fi
+    ssl_args=(--ssl-mode=VERIFY_CA --ssl-ca="${AIVEN_CA_PATH}")
+    echo ">> TLS: MySQL --ssl-mode=VERIFY_CA with ${AIVEN_CA_PATH}"
+  else
+    ssl_args=(--ssl-mode=REQUIRED)
+    echo ">> TLS: MySQL --ssl-mode=REQUIRED"
   fi
-  ssl_args=(--ssl-mode=VERIFY_CA --ssl-ca="${AIVEN_CA_PATH}")
-  echo ">> TLS: VERIFY_CA with ${AIVEN_CA_PATH}"
 else
-  ssl_args=(--ssl-mode=REQUIRED)
-  echo ">> TLS: REQUIRED (set AIVEN_CA_PATH for VERIFY_CA)"
+  if [[ -n "${AIVEN_CA_PATH:-}" ]]; then
+    if [[ ! -f "${AIVEN_CA_PATH}" ]]; then
+      echo "FAIL: AIVEN_CA_PATH=${AIVEN_CA_PATH} is not a file" >&2
+      exit 1
+    fi
+    ssl_args=(--ssl --ssl-verify-server-cert --ssl-ca="${AIVEN_CA_PATH}")
+    echo ">> TLS: MariaDB --ssl --ssl-verify-server-cert with ${AIVEN_CA_PATH}"
+  else
+    ssl_args=(--ssl)
+    echo ">> TLS: MariaDB --ssl (set AIVEN_CA_PATH for VERIFY_CA)"
+  fi
 fi
+
+redact() {
+  local s
+  s="$(cat)"
+  s="${s//"${DB_PASS}"/***}"
+  s="${s//"${ENDPOINT}"/***}"
+  printf '%s' "${s}"
+}
 
 mysql_aiven() {
   mysql -h "${ENDPOINT}" -P "${PORT}" -u "${DB_USER}" -p"${DB_PASS}" \
     --connect-timeout=20 "${ssl_args[@]}" "$@"
 }
 
-echo ">> waiting for Aiven ${ENDPOINT}:${PORT} (free plan sleeps when idle) ..."
+echo ">> probing TCP ${ENDPOINT}:${PORT}"
+if timeout 15 bash -c "echo >/dev/tcp/${ENDPOINT}/${PORT}" 2>/tmp/aiven.tcp.err; then
+  echo ">> TCP is open (service reachable; mysql failure would be TLS/auth, not sleep)"
+else
+  echo ">> TCP not open yet (free plan may be powered off). last: $(redact </tmp/aiven.tcp.err)"
+fi
+
+echo ">> waiting for Aiven ${ENDPOINT}:${PORT} as ${DB_USER} ..."
 awake=0
-for _ in $(seq 1 36); do
-  if mysql_aiven -e "SELECT 1" >/dev/null 2>&1; then
+last_err=""
+for i in $(seq 1 72); do
+  if last_err="$(mysql_aiven -e "SELECT 1" 2>&1)"; then
     awake=1
     break
   fi
-  sleep 5
+  if [[ $((i % 6)) -eq 1 ]]; then
+    echo ">> try ${i}/72: $(echo "${last_err}" | redact | tr '\n' ' ')"
+  fi
+  sleep 10
 done
 if [[ "${awake}" -ne 1 ]]; then
-  echo "FAIL: Aiven never answered. Open the service in the Aiven console to wake it, then retry." >&2
+  echo "FAIL: Aiven never accepted SELECT 1 on ${ENDPOINT}:${PORT} as ${DB_USER}." >&2
+  echo "      last mysql: $(echo "${last_err}" | redact)" >&2
+  echo "      If TCP closed: wake the service in the Aiven console." >&2
+  echo "      If TCP open: check AIVEN_PASSWORD / AIVEN_PORT in Actions secrets." >&2
   exit 1
 fi
 echo ">> Aiven is up"
